@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Byudjet</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#1D4ED8">
+<link rel="icon" href="icon-192.png">
+<style>
+:root{--bg:#EDF2FA;--card:#FFFFFF;--ink:#12243F;--mute:#5D6F8A;--line:#D3DCEB;--in:#1F7A4D;--out:#C2412D;--acc:#1D4ED8;--accink:#FFFFFF;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0E1626;--card:#162238;--ink:#E6EEFB;--mute:#8FA3C2;--line:#26385A;--in:#4FCB8B;--out:#F0806C;--acc:#6EA0FF;--accink:#0E1626;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0E1626;--card:#162238;--ink:#E6EEFB;--mute:#8FA3C2;--line:#26385A;--in:#4FCB8B;--out:#F0806C;--acc:#6EA0FF;--accink:#0E1626;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:16px;max-width:520px;margin:0 auto}
+h1{font-size:15px;font-weight:600;color:var(--mute);margin:4px 0 0}
+.bal{font-size:44px;font-weight:700;letter-spacing:-1px;margin:2px 0 12px;font-variant-numeric:tabular-nums}
+.bal.neg{color:var(--out)}
+.row{display:flex;gap:10px}
+.chip{flex:1;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.chip small{display:block;color:var(--mute);font-size:13px}
+.chip b{font-size:19px;font-variant-numeric:tabular-nums}
+.chip.i b{color:var(--in)}.chip.o b{color:var(--out)}
+.mon{display:flex;align-items:center;justify-content:space-between;margin:18px 0 10px}
+.mon button{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:20px}
+.mon span{font-weight:600;font-size:18px}
+.form{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px}
+.seg{display:flex;background:var(--bg);border-radius:12px;padding:3px;margin-bottom:10px}
+.seg button{flex:1;border:0;background:transparent;color:var(--mute);padding:10px;border-radius:10px;font-size:16px;font-weight:600}
+.seg button.on{background:var(--acc);color:var(--accink)}
+input,select{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:8px}
+.add{width:100%;border:0;border-radius:12px;padding:14px;font:inherit;font-weight:700;background:var(--acc);color:var(--accink)}
+.err{color:var(--out);font-size:14px;min-height:18px;margin:2px 0 6px}
+h2{font-size:17px;margin:22px 0 8px}
+.it{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin-bottom:8px}
+.it .t{flex:1;min-width:0}.it .t b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.it .t small{color:var(--mute)}
+.it .a{font-weight:700;font-variant-numeric:tabular-nums}
+.it .a.i{color:var(--in)}.it .a.o{color:var(--out)}
+.it button{border:0;background:transparent;color:var(--mute);font-size:20px;width:36px;height:36px}
+.empty{color:var(--mute);text-align:center;padding:18px 0}
+.bars{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;overflow-x:auto}
+.bw{display:flex;align-items:flex-end;gap:6px;height:120px;min-width:300px}
+.bc{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:2px}
+.bp{display:flex;align-items:flex-end;gap:2px;height:100%;width:100%}
+.bp i{flex:1;border-radius:3px 3px 0 0;min-height:2px}
+.bp i.i{background:var(--in)}.bp i.o{background:var(--out)}
+.bc em{font-style:normal;font-size:11px;color:var(--mute)}
+.note{color:var(--mute);font-size:13px;text-align:center;margin:20px 0 8px}
+</style>
+</head>
+<body>
+<h1>Byudjet · umumiy qoldiq</h1>
+<div class="bal" id="bal">0</div>
+<div class="row">
+  <div class="chip i"><small>Daromad (oy)</small><b id="mi">0</b></div>
+  <div class="chip o"><small>Harajat (oy)</small><b id="mo">0</b></div>
+</div>
+
+<div class="mon">
+  <button id="prev" aria-label="Oldingi oy">‹</button>
+  <span id="mname"></span>
+  <button id="next" aria-label="Keyingi oy">›</button>
+</div>
+
+<div class="form">
+  <div class="seg">
+    <button id="tin" class="on">Daromad</button>
+    <button id="tout">Harajat</button>
+  </div>
+  <input id="amt" type="number" inputmode="numeric" placeholder="Summa (soʻm)">
+  <select id="cat"></select>
+  <input id="note" type="text" placeholder="Izoh (ixtiyoriy)">
+  <input id="date" type="date">
+  <div class="err" id="err"></div>
+  <button class="add" id="add">Qoʻshish</button>
+</div>
+
+<h2>Bu oy yozuvlari</h2>
+<div id="list"></div>
+
+<h2>Yil boʻyicha</h2>
+<div class="bars"><div class="bw" id="bars"></div></div>
+<div class="note">Maʼlumotlar shu telefoningiz brauzerida saqlanadi.</div>
+
+<script>
+var KEY='byudjet-v1',MONTHS=['Yanvar','Fevral','Mart','Aprel','May','Iyun','Iyul','Avgust','Sentyabr','Oktyabr','Noyabr','Dekabr'];
+var CATS={in:['Asosiy daromad','Qoʻshimcha daromad','Sovgʻa','Boshqa'],out:['Oziq-ovqat','Transport','Kommunal','Sogʻliq','Kiyim','Taʼlim','Aloqa','Boshqa']};
+var data=[],type='in',now=new Date(),vy=now.getFullYear(),vm=now.getMonth();
+function load(){try{var r=localStorage.getItem(KEY);if(r)data=JSON.parse(r)||[]}catch(e){data=[]}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(data))}catch(e){}}
+function $(i){return document.getElementById(i)}
+function fmt(n){return Math.round(n).toLocaleString('ru-RU')}
+function iso(d){var m=d.getMonth()+1,k=d.getDate();return d.getFullYear()+'-'+(m<10?'0':'')+m+'-'+(k<10?'0':'')+k}
+function fillCats(){var s=$('cat');s.innerHTML='';CATS[type].forEach(function(c){var o=document.createElement('option');o.textContent=c;s.appendChild(o)})}
+function setType(t){type=t;$('tin').className=t==='in'?'on':'';$('tout').className=t==='out'?'on':'';fillCats()}
+function inMonth(e){var p=e.date.split('-');return +p[0]===vy&&+p[1]-1===vm}
+function render(){
+  var tot=0,mi=0,mo=0;
+  data.forEach(function(e){tot+=e.type==='in'?e.amount:-e.amount});
+  var rows=data.filter(inMonth).sort(function(a,b){return a.date<b.date?1:-1});
+  rows.forEach(function(e){if(e.type==='in')mi+=e.amount;else mo+=e.amount});
+  $('bal').textContent=fmt(tot);$('bal').className='bal'+(tot<0?' neg':'');
+  $('mi').textContent=fmt(mi);$('mo').textContent=fmt(mo);
+  $('mname').textContent=MONTHS[vm]+' '+vy;
+  var l=$('list');l.innerHTML='';
+  if(!rows.length){l.innerHTML='<div class="empty">Bu oyda yozuv yoʻq. Yuqoridan birinchisini qoʻshing.</div>'}
+  rows.forEach(function(e){
+    var d=document.createElement('div');d.className='it';
+    var t=document.createElement('div');t.className='t';
+    var b=document.createElement('b');b.textContent=e.cat;
+    var s=document.createElement('small');s.textContent=e.date.split('-').reverse().join('.')+(e.note?' · '+e.note:'');
+    t.appendChild(b);t.appendChild(s);
+    var a=document.createElement('div');a.className='a '+e.type;a.textContent=(e.type==='in'?'+':'−')+fmt(e.amount);
+    var x=document.createElement('button');x.textContent='✕';x.setAttribute('aria-label','Oʻchirish');
+    x.onclick=function(){data=data.filter(function(z){return z.id!==e.id});save();render()};
+    d.appendChild(t);d.appendChild(a);d.appendChild(x);l.appendChild(d);
+  });
+  var iv=[],ov=[],i,mx=1;
+  for(i=0;i<12;i++){iv.push(0);ov.push(0)}
+  data.forEach(function(e){var p=e.date.split('-');if(+p[0]===vy){var k=+p[1]-1;if(e.type==='in')iv[k]+=e.amount;else ov[k]+=e.amount}});
+  for(i=0;i<12;i++){mx=Math.max(mx,iv[i],ov[i])}
+  var h='';
+  for(i=0;i<12;i++){h+='<div class="bc"><div class="bp"><i class="i" style="height:'+Math.round(iv[i]/mx*100)+'%"></i><i class="o" style="height:'+Math.round(ov[i]/mx*100)+'%"></i></div><em>'+MONTHS[i].slice(0,3)+'</em></div>'}
+  $('bars').innerHTML=h;
+}
+$('tin').onclick=function(){setType('in')};
+$('tout').onclick=function(){setType('out')};
+$('prev').onclick=function(){vm--;if(vm<0){vm=11;vy--}render()};
+$('next').onclick=function(){vm++;if(vm>11){vm=0;vy++}render()};
+$('add').onclick=function(){
+  var a=parseFloat($('amt').value),d=$('date').value;
+  if(!(a>0)){$('err').textContent='Summani yozing (0 dan katta).';return}
+  if(!d){$('err').textContent='Sanani tanlang.';return}
+  $('err').textContent='';
+  data.push({id:Date.now()+Math.random(),date:d,type:type,amount:a,cat:$('cat').value,note:$('note').value.trim()});
+  save();$('amt').value='';$('note').value='';
+  var p=d.split('-');vy=+p[0];vm=+p[1]-1;render();
+};
+if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})}
+load();fillCats();$('date').value=iso(now);render();
+</script>
+</body>
+</html>
