@@ -1,146 +1,318 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="uz">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Byudjet</title>
-<link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#1D4ED8">
-<link rel="icon" href="IMG_20261206_140053_859.jpg">
-<style>
-:root{--bg:#EDF2FA;--card:#FFFFFF;--ink:#12243F;--mute:#5D6F8A;--line:#D3DCEB;--in:#1F7A4D;--out:#C2412D;--acc:#1D4ED8;--accink:#FFFFFF;
-box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0E1626;--card:#162238;--ink:#E6EEFB;--mute:#8FA3C2;--line:#26385A;--in:#4FCB8B;--out:#F0806C;--acc:#6EA0FF;--accink:#0E1626;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#0E1626;--card:#162238;--ink:#E6EEFB;--mute:#8FA3C2;--line:#26385A;--in:#4FCB8B;--out:#F0806C;--acc:#6EA0FF;--accink:#0E1626;color-scheme:dark}
-*{box-sizing:border-box}
-html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:16px;max-width:520px;margin:0 auto}
-h1{font-size:15px;font-weight:600;color:var(--mute);margin:4px 0 0}
-.bal{font-size:44px;font-weight:700;letter-spacing:-1px;margin:2px 0 12px;font-variant-numeric:tabular-nums}
-.bal.neg{color:var(--out)}
-.row{display:flex;gap:10px}
-.chip{flex:1;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
-.chip small{display:block;color:var(--mute);font-size:13px}
-.chip b{font-size:19px;font-variant-numeric:tabular-nums}
-.chip.i b{color:var(--in)}.chip.o b{color:var(--out)}
-.mon{display:flex;align-items:center;justify-content:space-between;margin:18px 0 10px}
-.mon button{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:20px}
-.mon span{font-weight:600;font-size:18px}
-.form{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px}
-.seg{display:flex;background:var(--bg);border-radius:12px;padding:3px;margin-bottom:10px}
-.seg button{flex:1;border:0;background:transparent;color:var(--mute);padding:10px;border-radius:10px;font-size:16px;font-weight:600}
-.seg button.on{background:var(--acc);color:var(--accink)}
-input,select{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:8px}
-.add{width:100%;border:0;border-radius:12px;padding:14px;font:inherit;font-weight:700;background:var(--acc);color:var(--accink)}
-.err{color:var(--out);font-size:14px;min-height:18px;margin:2px 0 6px}
-h2{font-size:17px;margin:22px 0 8px}
-.it{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin-bottom:8px}
-.it .t{flex:1;min-width:0}.it .t b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.it .t small{color:var(--mute)}
-.it .a{font-weight:700;font-variant-numeric:tabular-nums}
-.it .a.i{color:var(--in)}.it .a.o{color:var(--out)}
-.it button{border:0;background:transparent;color:var(--mute);font-size:20px;width:36px;height:36px}
-.empty{color:var(--mute);text-align:center;padding:18px 0}
-.bars{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;overflow-x:auto}
-.bw{display:flex;align-items:flex-end;gap:6px;height:120px;min-width:300px}
-.bc{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:2px}
-.bp{display:flex;align-items:flex-end;gap:2px;height:100%;width:100%}
-.bp i{flex:1;border-radius:3px 3px 0 0;min-height:2px}
-.bp i.i{background:var(--in)}.bp i.o{background:var(--out)}
-.bc em{font-style:normal;font-size:11px;color:var(--mute)}
-.note{color:var(--mute);font-size:13px;text-align:center;margin:20px 0 8px}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Byudjet</title>
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#1e293b" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: #f1f5f9; color: #0f172a; padding-bottom: 90px; }
+
+    .header {
+      background: linear-gradient(135deg, #0f172a, #1e293b);
+      color: #fff;
+      padding: 20px 18px 26px;
+      border-bottom-left-radius: 24px;
+      border-bottom-right-radius: 24px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.18);
+    }
+    .top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+    .app-title { font-size: 20px; font-weight: 700; letter-spacing: 0.3px; }
+    .clear-btn {
+      background: rgba(255, 255, 255, 0.12);
+      color: #e2e8f0;
+      border: none;
+      padding: 6px 12px;
+      border-radius: 10px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    .balance-label { font-size: 13px; color: #94a3b8; margin-bottom: 4px; }
+    .balance-amount { font-size: 30px; font-weight: 800; margin-bottom: 16px; }
+
+    .stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .stat-box {
+      background: rgba(255, 255, 255, 0.08);
+      padding: 10px 12px;
+      border-radius: 14px;
+    }
+    .stat-title { font-size: 12px; color: #cbd5e1; }
+    .stat-val { font-size: 15px; font-weight: 700; margin-top: 3px; }
+    .plus-text { color: #4ade80; }
+    .minus-text { color: #f87171; }
+
+    .list { padding: 16px; display: flex; flex-direction: column; gap: 10px; }
+    .empty {
+      text-align: center;
+      color: #64748b;
+      margin-top: 50px;
+      font-size: 15px;
+      line-height: 1.5;
+    }
+
+    .item {
+      background: #fff;
+      border-radius: 16px;
+      padding: 14px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+    }
+    .item-title { font-size: 15px; font-weight: 600; color: #0f172a; }
+    .item-date { font-size: 12px; color: #94a3b8; margin-top: 4px; }
+    .item-right { display: flex; align-items: center; gap: 10px; }
+    .item-sum { font-size: 15px; font-weight: 700; }
+    .inc { color: #16a34a; }
+    .exp { color: #dc2626; }
+    .del-btn {
+      background: #fee2e2;
+      color: #dc2626;
+      border: none;
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .fab {
+      position: fixed;
+      right: 20px;
+      bottom: 22px;
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background: #2563eb;
+      color: #fff;
+      border: none;
+      font-size: 30px;
+      box-shadow: 0 10px 25px rgba(37, 99, 235, 0.4);
+      cursor: pointer;
+    }
+
+    .modal-bg {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      align-items: flex-end;
+      z-index: 20;
+    }
+    .modal-bg.active { display: flex; }
+    .modal {
+      background: #fff;
+      width: 100%;
+      border-top-left-radius: 24px;
+      border-top-right-radius: 24px;
+      padding: 20px 18px 28px;
+    }
+    .modal h3 { font-size: 18px; margin-bottom: 14px; }
+
+    .type-switch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .type-btn {
+      padding: 10px;
+      border-radius: 12px;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .type-btn.active-inc { background: #dcfce7; border-color: #16a34a; color: #15803d; }
+    .type-btn.active-exp { background: #fee2e2; border-color: #dc2626; color: #b91c1c; }
+
+    input {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      font-size: 15px;
+      margin-bottom: 12px;
+      outline: none;
+    }
+    input:focus { border-color: #2563eb; }
+
+    .modal-actions { display: flex; gap: 10px; }
+    .btn-cancel {
+      flex: 1;
+      padding: 13px;
+      border-radius: 12px;
+      border: none;
+      background: #e2e8f0;
+      color: #334155;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-save {
+      flex: 2;
+      padding: 13px;
+      border-radius: 12px;
+      border: none;
+      background: #2563eb;
+      color: #fff;
+      font-weight: 700;
+      cursor: pointer;
+    }
+  </style>
 </head>
 <body>
-<h1>Byudjet · umumiy qoldiq</h1>
-<div class="bal" id="bal">0</div>
-<div class="row">
-  <div class="chip i"><small>Daromad (oy)</small><b id="mi">0</b></div>
-  <div class="chip o"><small>Harajat (oy)</small><b id="mo">0</b></div>
-</div>
-
-<div class="mon">
-  <button id="prev" aria-label="Oldingi oy">‹</button>
-  <span id="mname"></span>
-  <button id="next" aria-label="Keyingi oy">›</button>
-</div>
-
-<div class="form">
-  <div class="seg">
-    <button id="tin" class="on">Daromad</button>
-    <button id="tout">Harajat</button>
+  <div class="header">
+    <div class="top-row">
+      <div class="app-title">Byudjet</div>
+      <button class="clear-btn" onclick="clearAll()">Tozalash</button>
+    </div>
+    <div class="balance-label">Jami qoldiq</div>
+    <div class="balance-amount" id="balance">0 so‘m</div>
+    <div class="stats">
+      <div class="stat-box">
+        <div class="stat-title">Kirim</div>
+        <div class="stat-val plus-text" id="totalInc">+0</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-title">Chiqim</div>
+        <div class="stat-val minus-text" id="totalExp">-0</div>
+      </div>
+    </div>
   </div>
-  <input id="amt" type="number" inputmode="numeric" placeholder="Summa (soʻm)">
-  <select id="cat"></select>
-  <input id="note" type="text" placeholder="Izoh (ixtiyoriy)">
-  <input id="date" type="date">
-  <div class="err" id="err"></div>
-  <button class="add" id="add">Qoʻshish</button>
-</div>
 
-<h2>Bu oy yozuvlari</h2>
-<div id="list"></div>
+  <div class="list" id="list"></div>
 
-<h2>Yil boʻyicha</h2>
-<div class="bars"><div class="bw" id="bars"></div></div>
-<div class="note">Maʼlumotlar shu telefoningiz brauzerida saqlanadi.</div>
+  <button class="fab" onclick="openModal()">+</button>
 
-<script>
-var KEY='byudjet-v1',MONTHS=['Yanvar','Fevral','Mart','Aprel','May','Iyun','Iyul','Avgust','Sentyabr','Oktyabr','Noyabr','Dekabr'];
-var CATS={in:['Asosiy daromad','Qoʻshimcha daromad','Sovgʻa','Boshqa'],out:['Oziq-ovqat','Transport','Kommunal','Sogʻliq','Kiyim','Taʼlim','Aloqa','Boshqa']};
-var data=[],type='in',now=new Date(),vy=now.getFullYear(),vm=now.getMonth();
-function load(){try{var r=localStorage.getItem(KEY);if(r)data=JSON.parse(r)||[]}catch(e){data=[]}}
-function save(){try{localStorage.setItem(KEY,JSON.stringify(data))}catch(e){}}
-function $(i){return document.getElementById(i)}
-function fmt(n){return Math.round(n).toLocaleString('ru-RU')}
-function iso(d){var m=d.getMonth()+1,k=d.getDate();return d.getFullYear()+'-'+(m<10?'0':'')+m+'-'+(k<10?'0':'')+k}
-function fillCats(){var s=$('cat');s.innerHTML='';CATS[type].forEach(function(c){var o=document.createElement('option');o.textContent=c;s.appendChild(o)})}
-function setType(t){type=t;$('tin').className=t==='in'?'on':'';$('tout').className=t==='out'?'on':'';fillCats()}
-function inMonth(e){var p=e.date.split('-');return +p[0]===vy&&+p[1]-1===vm}
-function render(){
-  var tot=0,mi=0,mo=0;
-  data.forEach(function(e){tot+=e.type==='in'?e.amount:-e.amount});
-  var rows=data.filter(inMonth).sort(function(a,b){return a.date<b.date?1:-1});
-  rows.forEach(function(e){if(e.type==='in')mi+=e.amount;else mo+=e.amount});
-  $('bal').textContent=fmt(tot);$('bal').className='bal'+(tot<0?' neg':'');
-  $('mi').textContent=fmt(mi);$('mo').textContent=fmt(mo);
-  $('mname').textContent=MONTHS[vm]+' '+vy;
-  var l=$('list');l.innerHTML='';
-  if(!rows.length){l.innerHTML='<div class="empty">Bu oyda yozuv yoʻq. Yuqoridan birinchisini qoʻshing.</div>'}
-  rows.forEach(function(e){
-    var d=document.createElement('div');d.className='it';
-    var t=document.createElement('div');t.className='t';
-    var b=document.createElement('b');b.textContent=e.cat;
-    var s=document.createElement('small');s.textContent=e.date.split('-').reverse().join('.')+(e.note?' · '+e.note:'');
-    t.appendChild(b);t.appendChild(s);
-    var a=document.createElement('div');a.className='a '+e.type;a.textContent=(e.type==='in'?'+':'−')+fmt(e.amount);
-    var x=document.createElement('button');x.textContent='✕';x.setAttribute('aria-label','Oʻchirish');
-    x.onclick=function(){data=data.filter(function(z){return z.id!==e.id});save();render()};
-    d.appendChild(t);d.appendChild(a);d.appendChild(x);l.appendChild(d);
-  });
-  var iv=[],ov=[],i,mx=1;
-  for(i=0;i<12;i++){iv.push(0);ov.push(0)}
-  data.forEach(function(e){var p=e.date.split('-');if(+p[0]===vy){var k=+p[1]-1;if(e.type==='in')iv[k]+=e.amount;else ov[k]+=e.amount}});
-  for(i=0;i<12;i++){mx=Math.max(mx,iv[i],ov[i])}
-  var h='';
-  for(i=0;i<12;i++){h+='<div class="bc"><div class="bp"><i class="i" style="height:'+Math.round(iv[i]/mx*100)+'%"></i><i class="o" style="height:'+Math.round(ov[i]/mx*100)+'%"></i></div><em>'+MONTHS[i].slice(0,3)+'</em></div>'}
-  $('bars').innerHTML=h;
-}
-$('tin').onclick=function(){setType('in')};
-$('tout').onclick=function(){setType('out')};
-$('prev').onclick=function(){vm--;if(vm<0){vm=11;vy--}render()};
-$('next').onclick=function(){vm++;if(vm>11){vm=0;vy++}render()};
-$('add').onclick=function(){
-  var a=parseFloat($('amt').value),d=$('date').value;
-  if(!(a>0)){$('err').textContent='Summani yozing (0 dan katta).';return}
-  if(!d){$('err').textContent='Sanani tanlang.';return}
-  $('err').textContent='';
-  data.push({id:Date.now()+Math.random(),date:d,type:type,amount:a,cat:$('cat').value,note:$('note').value.trim()});
-  save();$('amt').value='';$('note').value='';
-  var p=d.split('-');vy=+p[0];vm=+p[1]-1;render();
-};
-if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})}
-load();fillCats();$('date').value=iso(now);render();
-</script>
+  <div class="modal-bg" id="modalBg">
+    <div class="modal">
+      <h3>Yangi yozuv</h3>
+      <div class="type-switch">
+        <button type="button" class="type-btn active-exp" id="btnExp" onclick="setType('exp')">Chiqim (-)</button>
+        <button type="button" class="type-btn" id="btnInc" onclick="setType('inc')">Kirim (+)</button>
+      </div>
+      <input type="text" id="titleInput" placeholder="Nima uchun? (masalan: Tushlik, Oylik)" />
+      <input type="number" id="amountInput" placeholder="Summa (masalan: 25000)" />
+      <div class="modal-actions">
+        <button type="button" class="btn-cancel" onclick="closeModal()">Bekor</button>
+        <button type="button" class="btn-save" onclick="addItem()">Saqlash</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let items = JSON.parse(localStorage.getItem('byudjet_items_v1') || '[]');
+    let currentType = 'exp';
+
+    function formatNum(n) {
+      return Number(n).toLocaleString('ru-RU').replace(/,/g, ' ');
+    }
+
+    function openModal() {
+      document.getElementById('modalBg').classList.add('active');
+      document.getElementById('titleInput').focus();
+    }
+
+    function closeModal() {
+      document.getElementById('modalBg').classList.remove('active');
+      document.getElementById('titleInput').value = '';
+      document.getElementById('amountInput').value = '';
+    }
+
+    function setType(type) {
+      currentType = type;
+      document.getElementById('btnExp').className = 'type-btn' + (type === 'exp' ? ' active-exp' : '');
+      document.getElementById('btnInc').className = 'type-btn' + (type === 'inc' ? ' active-inc' : '');
+    }
+
+    function addItem() {
+      const title = document.getElementById('titleInput').value.trim();
+      const amount = Number(document.getElementById('amountInput').value);
+      if (!title || !amount || amount <= 0) return;
+
+      const now = new Date();
+      const dateStr = now.toLocaleDateString('uz-UZ') + ' ' + now.toLocaleTimeString('uz-UZ', { hour: '2-digit', minute: '2-digit' });
+
+      items.unshift({
+        id: Date.now(),
+        title,
+        amount,
+        type: currentType,
+        date: dateStr
+      });
+
+      saveAndRender();
+      closeModal();
+    }
+
+    function deleteItem(id) {
+      items = items.filter(i => i.id !== id);
+      saveAndRender();
+    }
+
+    function clearAll() {
+      if (!items.length) return;
+      items = [];
+      saveAndRender();
+    }
+
+    function saveAndRender() {
+      localStorage.setItem('byudjet_items_v1', JSON.stringify(items));
+      render();
+    }
+
+    function render() {
+      const listEl = document.getElementById('list');
+      let inc = 0, exp = 0;
+
+      items.forEach(i => {
+        if (i.type === 'inc') inc += i.amount;
+        else exp += i.amount;
+      });
+
+      const balance = inc - exp;
+      document.getElementById('balance').textContent = formatNum(balance) + ' so‘m';
+      document.getElementById('totalInc').textContent = '+' + formatNum(inc);
+      document.getElementById('totalExp').textContent = '-' + formatNum(exp);
+
+      if (!items.length) {
+        listEl.innerHTML = '<div class="empty">Hali yozuv yo‘q.<br/>Pastdagi <b>+</b> tugmasini bosib birinchi yozuvni qo‘shing.</div>';
+        return;
+      }
+
+      listEl.innerHTML = items.map(i => `
+        <div class="item">
+          <div>
+            <div class="item-title">${i.title}</div>
+            <div class="item-date">${i.date}</div>
+          </div>
+          <div class="item-right">
+            <div class="item-sum ${i.type === 'inc' ? 'inc' : 'exp'}">
+              ${i.type === 'inc' ? '+' : '-'}${formatNum(i.amount)}
+            </div>
+            <button class="del-btn" onclick="deleteItem(${i.id})">✕</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('sw.js').catch(() => {});
+    }
+
+    render();
+  </script>
 </body>
 </html>
