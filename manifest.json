@@ -10,7 +10,7 @@
   "background_color": "#EDF2FA",
   "theme_color": "#1D4ED8",
   "icons": [
-    {"src": "IMG_20261206_140053_859.jpg", "sizes": "192x192", "type": "image/jpeg", "purpose": "any maskable"},
-    {"src": "IMG_20261206_140053_859.jpg", "sizes": "512x512", "type": "image/jpeg", "purpose": "any maskable"}
+    {"src": "IMG_20261206_140053_859.jpg", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "IMG_20261206_140053_859.jpg", "sizes": "512x512", "type": "image/png", "purpose": "any"}
   ]
 }
