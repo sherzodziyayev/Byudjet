@@ -70,6 +70,12 @@
       justify-content: space-between;
       align-items: center;
       box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+      cursor: pointer;
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+    .item:active {
+      transform: scale(0.99);
+      background: #f8fafc;
     }
     .item-title { font-size: 15px; font-weight: 600; color: #0f172a; }
     .item-date { font-size: 12px; color: #94a3b8; margin-top: 4px; }
@@ -198,7 +204,7 @@
 
   <div class="modal-bg" id="modalBg">
     <div class="modal">
-      <h3>Yangi yozuv</h3>
+      <h3 id="modalTitle">Yangi yozuv</h3>
       <div class="type-switch">
         <button type="button" class="type-btn active-exp" id="btnExp" onclick="setType('exp')">Chiqim (-)</button>
         <button type="button" class="type-btn" id="btnInc" onclick="setType('inc')">Kirim (+)</button>
@@ -207,7 +213,7 @@
       <input type="number" id="amountInput" placeholder="Summa (masalan: 25000)" />
       <div class="modal-actions">
         <button type="button" class="btn-cancel" onclick="closeModal()">Bekor</button>
-        <button type="button" class="btn-save" onclick="addItem()">Saqlash</button>
+        <button type="button" class="btn-save" onclick="saveItem()">Saqlash</button>
       </div>
     </div>
   </div>
@@ -215,20 +221,42 @@
   <script>
     let items = JSON.parse(localStorage.getItem('byudjet_items_v1') || '[]');
     let currentType = 'exp';
+    let editingId = null;
 
     function formatNum(n) {
       return Number(n).toLocaleString('ru-RU').replace(/,/g, ' ');
     }
 
-    function openModal() {
+    function openModal(item = null) {
+      if (item) {
+        editingId = item.id;
+        document.getElementById('modalTitle').textContent = 'Yozuvni tahrirlash';
+        setType(item.type);
+        document.getElementById('titleInput').value = item.title;
+        document.getElementById('amountInput').value = item.amount;
+      } else {
+        editingId = null;
+        document.getElementById('modalTitle').textContent = 'Yangi yozuv';
+        setType('exp');
+        document.getElementById('titleInput').value = '';
+        document.getElementById('amountInput').value = '';
+      }
+
       document.getElementById('modalBg').classList.add('active');
       document.getElementById('titleInput').focus();
+    }
+
+    function openEditModal(id) {
+      const target = items.find(i => i.id === id);
+      if (!target) return;
+      openModal(target);
     }
 
     function closeModal() {
       document.getElementById('modalBg').classList.remove('active');
       document.getElementById('titleInput').value = '';
       document.getElementById('amountInput').value = '';
+      editingId = null;
     }
 
     function setType(type) {
@@ -237,34 +265,53 @@
       document.getElementById('btnInc').className = 'type-btn' + (type === 'inc' ? ' active-inc' : '');
     }
 
-    function addItem() {
+    function saveItem() {
       const title = document.getElementById('titleInput').value.trim();
       const amount = Number(document.getElementById('amountInput').value);
       if (!title || !amount || amount <= 0) return;
 
-      const now = new Date();
-      const dateStr = now.toLocaleDateString('uz-UZ') + ' ' + now.toLocaleTimeString('uz-UZ', { hour: '2-digit', minute: '2-digit' });
+      if (editingId !== null) {
+        items = items.map(i => {
+          if (i.id === editingId) {
+            return {
+              ...i,
+              title,
+              amount,
+              type: currentType
+            };
+          }
+          return i;
+        });
+      } else {
+        const now = new Date();
+        const dateStr = now.toLocaleDateString('uz-UZ') + ' ' + now.toLocaleTimeString('uz-UZ', { hour: '2-digit', minute: '2-digit' });
 
-      items.unshift({
-        id: Date.now(),
-        title,
-        amount,
-        type: currentType,
-        date: dateStr
-      });
+        items.unshift({
+          id: Date.now(),
+          title,
+          amount,
+          type: currentType,
+          date: dateStr
+        });
+      }
 
       saveAndRender();
       closeModal();
     }
 
-    function deleteItem(id) {
+    function deleteItem(event, id) {
+      event.stopPropagation();
       items = items.filter(i => i.id !== id);
+      if (editingId === id) {
+        closeModal();
+      }
       saveAndRender();
     }
 
     function clearAll() {
       if (!items.length) return;
       items = [];
+      closeModal();
       saveAndRender();
     }
 
@@ -293,7 +340,7 @@
       }
 
       listEl.innerHTML = items.map(i => `
-        <div class="item">
+        <div class="item" onclick="openEditModal(${i.id})">
           <div>
             <div class="item-title">${i.title}</div>
             <div class="item-date">${i.date}</div>
@@ -302,7 +349,7 @@
             <div class="item-sum ${i.type === 'inc' ? 'inc' : 'exp'}">
               ${i.type === 'inc' ? '+' : '-'}${formatNum(i.amount)}
             </div>
-            <button class="del-btn" onclick="deleteItem(${i.id})">✕</button>
+            <button class="del-btn" onclick="deleteItem(event, ${i.id})">✕</button>
           </div>
         </div>
       `).join('');
