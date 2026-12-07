@@ -219,7 +219,8 @@
   </div>
 
   <script>
-    let items = JSON.parse(localStorage.getItem('byudjet_items_v1') || '[]');
+    const STORAGE_KEY = 'byudjet_items_v1';
+    let items = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
     let currentType = 'exp';
     let editingId = null;
 
@@ -228,26 +229,29 @@
     }
 
     function openModal(item = null) {
+      const titleInput = document.getElementById('titleInput');
+      const amountInput = document.getElementById('amountInput');
+
       if (item) {
-        editingId = item.id;
+        editingId = String(item.id);
         document.getElementById('modalTitle').textContent = 'Yozuvni tahrirlash';
-        setType(item.type);
-        document.getElementById('titleInput').value = item.title;
-        document.getElementById('amountInput').value = item.amount;
+        setType(item.type === 'inc' ? 'inc' : 'exp');
+        titleInput.value = item.title || '';
+        amountInput.value = Number(item.amount) || '';
       } else {
         editingId = null;
         document.getElementById('modalTitle').textContent = 'Yangi yozuv';
         setType('exp');
-        document.getElementById('titleInput').value = '';
-        document.getElementById('amountInput').value = '';
+        titleInput.value = '';
+        amountInput.value = '';
       }
 
       document.getElementById('modalBg').classList.add('active');
-      document.getElementById('titleInput').focus();
+      amountInput.focus();
     }
 
     function openEditModal(id) {
-      const target = items.find(i => i.id === id);
+      const target = items.find(i => String(i.id) === String(id));
       if (!target) return;
       openModal(target);
     }
@@ -260,19 +264,19 @@
     }
 
     function setType(type) {
-      currentType = type;
-      document.getElementById('btnExp').className = 'type-btn' + (type === 'exp' ? ' active-exp' : '');
-      document.getElementById('btnInc').className = 'type-btn' + (type === 'inc' ? ' active-inc' : '');
+      currentType = type === 'inc' ? 'inc' : 'exp';
+      document.getElementById('btnExp').className = 'type-btn' + (currentType === 'exp' ? ' active-exp' : '');
+      document.getElementById('btnInc').className = 'type-btn' + (currentType === 'inc' ? ' active-inc' : '');
     }
 
     function saveItem() {
       const title = document.getElementById('titleInput').value.trim();
       const amount = Number(document.getElementById('amountInput').value);
-      if (!title || !amount || amount <= 0) return;
+      if (!title || !Number.isFinite(amount) || amount <= 0) return;
 
       if (editingId !== null) {
         items = items.map(i => {
-          if (i.id === editingId) {
+          if (String(i.id) === String(editingId)) {
             return {
               ...i,
               title,
@@ -287,7 +291,7 @@
         const dateStr = now.toLocaleDateString('uz-UZ') + ' ' + now.toLocaleTimeString('uz-UZ', { hour: '2-digit', minute: '2-digit' });
 
         items.unshift({
-          id: Date.now(),
+          id: Date.now() + '_' + Math.random().toString(36).slice(2, 7),
           title,
           amount,
           type: currentType,
@@ -301,8 +305,8 @@
 
     function deleteItem(event, id) {
       event.stopPropagation();
-      items = items.filter(i => i.id !== id);
-      if (editingId === id) {
+      items = items.filter(i => String(i.id) !== String(id));
+      if (String(editingId) === String(id)) {
         closeModal();
       }
       saveAndRender();
@@ -316,7 +320,7 @@
     }
 
     function saveAndRender() {
-      localStorage.setItem('byudjet_items_v1', JSON.stringify(items));
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
       render();
     }
 
@@ -325,8 +329,9 @@
       let inc = 0, exp = 0;
 
       items.forEach(i => {
-        if (i.type === 'inc') inc += i.amount;
-        else exp += i.amount;
+        const amt = Number(i.amount) || 0;
+        if (i.type === 'inc') inc += amt;
+        else exp += amt;
       });
 
       const balance = inc - exp;
@@ -339,20 +344,24 @@
         return;
       }
 
-      listEl.innerHTML = items.map(i => `
-        <div class="item" onclick="openEditModal(${i.id})">
-          <div>
-            <div class="item-title">${i.title}</div>
-            <div class="item-date">${i.date}</div>
-          </div>
-          <div class="item-right">
-            <div class="item-sum ${i.type === 'inc' ? 'inc' : 'exp'}">
-              ${i.type === 'inc' ? '+' : '-'}${formatNum(i.amount)}
+      listEl.innerHTML = items.map(i => {
+        const safeId = encodeURIComponent(String(i.id));
+        const isInc = i.type === 'inc';
+        return `
+          <div class="item" onclick="openEditModal(decodeURIComponent('${safeId}'))">
+            <div>
+              <div class="item-title">${i.title}</div>
+              <div class="item-date">${i.date}</div>
             </div>
-            <button class="del-btn" onclick="deleteItem(event, ${i.id})">✕</button>
+            <div class="item-right">
+              <div class="item-sum ${isInc ? 'inc' : 'exp'}">
+                ${isInc ? '+' : '-'}${formatNum(i.amount)}
+              </div>
+              <button class="del-btn" onclick="deleteItem(event, decodeURIComponent('${safeId}'))">✕</button>
+            </div>
           </div>
-        </div>
-      `).join('');
+        `;
+      }).join('');
     }
 
     if ('serviceWorker' in navigator) {
