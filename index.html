@@ -9,74 +9,25 @@
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
     body { background: #f1f5f9; color: #0f172a; padding-bottom: 90px; }
-
-    .header {
-      background: linear-gradient(135deg, #0f172a, #1e293b);
-      color: #fff;
-      padding: 20px 18px 26px;
-      border-bottom-left-radius: 24px;
-      border-bottom-right-radius: 24px;
-      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.18);
-    }
-    .top-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 14px;
-    }
+    .header { background: linear-gradient(135deg, #0f172a, #1e293b); color: #fff; padding: 20px 18px 26px; border-bottom-left-radius: 24px; border-bottom-right-radius: 24px; box-shadow: 0 8px 24px rgba(15, 23, 42, 0.18); }
+    .top-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; gap: 8px; }
     .app-title { font-size: 20px; font-weight: 700; letter-spacing: 0.3px; }
-    .clear-btn {
-      background: rgba(255, 255, 255, 0.12);
-      color: #e2e8f0;
-      border: none;
-      padding: 6px 12px;
-      border-radius: 10px;
-      font-size: 12px;
-      cursor: pointer;
-    }
-
+    .top-actions { display: flex; gap: 8px; align-items: center; }
+    .lang-select { background: rgba(255, 255, 255, 0.12); color: #e2e8f0; border: none; padding: 6px 8px; border-radius: 10px; font-size: 12px; width: auto; margin: 0; }
+    .lang-select option { color: #0f172a; }
+    .clear-btn { background: rgba(255, 255, 255, 0.12); color: #e2e8f0; border: none; padding: 6px 12px; border-radius: 10px; font-size: 12px; cursor: pointer; }
     .balance-label { font-size: 13px; color: #94a3b8; margin-bottom: 4px; }
     .balance-amount { font-size: 30px; font-weight: 800; margin-bottom: 16px; }
-
-    .stats {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
-    .stat-box {
-      background: rgba(255, 255, 255, 0.08);
-      padding: 10px 12px;
-      border-radius: 14px;
-    }
+    .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .stat-box { background: rgba(255, 255, 255, 0.08); padding: 10px 12px; border-radius: 14px; }
     .stat-title { font-size: 12px; color: #cbd5e1; }
     .stat-val { font-size: 15px; font-weight: 700; margin-top: 3px; }
     .plus-text { color: #4ade80; }
     .minus-text { color: #f87171; }
-
     .list { padding: 16px; display: flex; flex-direction: column; gap: 10px; }
-    .empty {
-      text-align: center;
-      color: #64748b;
-      margin-top: 50px;
-      font-size: 15px;
-      line-height: 1.5;
-    }
-
-    .item {
-      background: #fff;
-      border-radius: 16px;
-      padding: 14px 16px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
-      cursor: pointer;
-      transition: transform 0.12s ease, background 0.15s ease;
-    }
-    .item:active {
-      transform: scale(0.99);
-      background: #f8fafc;
-    }
+    .empty { text-align: center; color: #64748b; margin-top: 50px; font-size: 15px; line-height: 1.5; }
+    .item { background: #fff; border-radius: 16px; padding: 14px 16px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05); cursor: pointer; transition: transform 0.12s ease, background 0.15s ease; }
+    .item:active { transform: scale(0.99); background: #f8fafc; }
     .item-title { font-size: 15px; font-weight: 600; color: #0f172a; }
     .item-date { font-size: 12px; color: #94a3b8; margin-top: 4px; }
     .item-cat { color: #2563eb; font-weight: 600; }
@@ -84,134 +35,62 @@
     .item-sum { font-size: 15px; font-weight: 700; }
     .inc { color: #16a34a; }
     .exp { color: #dc2626; }
-    .del-btn {
-      background: #fee2e2;
-      color: #dc2626;
-      border: none;
-      width: 30px;
-      height: 30px;
-      border-radius: 8px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .fab {
-      position: fixed;
-      right: 20px;
-      bottom: 22px;
-      width: 58px;
-      height: 58px;
-      border-radius: 50%;
-      background: #2563eb;
-      color: #fff;
-      border: none;
-      font-size: 30px;
-      box-shadow: 0 10px 25px rgba(37, 99, 235, 0.4);
-      cursor: pointer;
-    }
-
-    .modal-bg {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(15, 23, 42, 0.55);
-      align-items: flex-end;
-      z-index: 20;
-    }
+    .del-btn { background: #fee2e2; color: #dc2626; border: none; width: 30px; height: 30px; border-radius: 8px; font-weight: 700; cursor: pointer; }
+    .fab { position: fixed; right: 20px; bottom: 22px; width: 58px; height: 58px; border-radius: 50%; background: #2563eb; color: #fff; border: none; font-size: 30px; box-shadow: 0 10px 25px rgba(37, 99, 235, 0.4); cursor: pointer; }
+    html[dir="rtl"] .fab { right: auto; left: 20px; }
+    .modal-bg { display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.55); align-items: flex-end; z-index: 20; }
     .modal-bg.active { display: flex; }
-    .modal {
-      background: #fff;
-      width: 100%;
-      border-top-left-radius: 24px;
-      border-top-right-radius: 24px;
-      padding: 20px 18px 28px;
-    }
+    .modal { background: #fff; width: 100%; border-top-left-radius: 24px; border-top-right-radius: 24px; padding: 20px 18px 28px; }
     .modal h3 { font-size: 18px; margin-bottom: 14px; }
-
-    .type-switch {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-    .type-btn {
-      padding: 10px;
-      border-radius: 12px;
-      border: 1px solid #cbd5e1;
-      background: #f8fafc;
-      font-weight: 600;
-      cursor: pointer;
-    }
+    .type-switch { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
+    .type-btn { padding: 10px; border-radius: 12px; border: 1px solid #cbd5e1; background: #f8fafc; font-weight: 600; cursor: pointer; }
     .type-btn.active-inc { background: #dcfce7; border-color: #16a34a; color: #15803d; }
     .type-btn.active-exp { background: #fee2e2; border-color: #dc2626; color: #b91c1c; }
-
-    .cats {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-    .cat-btn {
-      padding: 8px 12px;
-      border-radius: 999px;
-      border: 1px solid #cbd5e1;
-      background: #f8fafc;
-      font-size: 13px;
-      font-weight: 600;
-      color: #334155;
-      cursor: pointer;
-    }
+    .cats { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+    .cat-btn { padding: 8px 12px; border-radius: 999px; border: 1px solid #cbd5e1; background: #f8fafc; font-size: 13px; font-weight: 600; color: #334155; cursor: pointer; }
     .cat-btn.active { background: #2563eb; border-color: #2563eb; color: #fff; }
-
-    input {
-      width: 100%;
-      padding: 12px 14px;
-      border: 1px solid #cbd5e1;
-      border-radius: 12px;
-      font-size: 15px;
-      margin-bottom: 12px;
-      outline: none;
-    }
+    input { width: 100%; padding: 12px 14px; border: 1px solid #cbd5e1; border-radius: 12px; font-size: 15px; margin-bottom: 12px; outline: none; }
     input:focus { border-color: #2563eb; }
-
     .modal-actions { display: flex; gap: 10px; }
-    .btn-cancel {
-      flex: 1;
-      padding: 13px;
-      border-radius: 12px;
-      border: none;
-      background: #e2e8f0;
-      color: #334155;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    .btn-save {
-      flex: 2;
-      padding: 13px;
-      border-radius: 12px;
-      border: none;
-      background: #2563eb;
-      color: #fff;
-      font-weight: 700;
-      cursor: pointer;
-    }
+    .btn-cancel { flex: 1; padding: 13px; border-radius: 12px; border: none; background: #e2e8f0; color: #334155; font-weight: 600; cursor: pointer; }
+    .btn-save { flex: 2; padding: 13px; border-radius: 12px; border: none; background: #2563eb; color: #fff; font-weight: 700; cursor: pointer; }
   </style>
 </head>
 <body>
   <div class="header">
     <div class="top-row">
       <div class="app-title">Byudjet</div>
-      <button class="clear-btn" onclick="clearAll()">Tozalash</button>
+      <div class="top-actions">
+        <select class="lang-select" id="langSelect" onchange="setLang(this.value)">
+          <option value="uz">O‘zbekcha</option>
+          <option value="ru">Русский</option>
+          <option value="en">English</option>
+          <option value="ar">العربية</option>
+          <option value="zh">中文</option>
+          <option value="tr">Türkçe</option>
+          <option value="kk">Қазақша</option>
+          <option value="tg">Тоҷикӣ</option>
+          <option value="ky">Кыргызча</option>
+          <option value="fa">فارسی</option>
+          <option value="ko">한국어</option>
+          <option value="ja">日本語</option>
+          <option value="de">Deutsch</option>
+          <option value="fr">Français</option>
+          <option value="es">Español</option>
+          <option value="hi">हिन्दी</option>
+        </select>
+        <button class="clear-btn" data-i18n="clear" onclick="clearAll()">Tozalash</button>
+      </div>
     </div>
-    <div class="balance-label">Jami qoldiq</div>
-    <div class="balance-amount" id="balance">0 so‘m</div>
+    <div class="balance-label" data-i18n="balance">Jami qoldiq</div>
+    <div class="balance-amount" id="balance">0</div>
     <div class="stats">
       <div class="stat-box">
-        <div class="stat-title">Kirim</div>
+        <div class="stat-title" data-i18n="income">Kirim</div>
         <div class="stat-val plus-text" id="totalInc">+0</div>
       </div>
       <div class="stat-box">
-        <div class="stat-title">Chiqim</div>
+        <div class="stat-title" data-i18n="expense">Chiqim</div>
         <div class="stat-val minus-text" id="totalExp">-0</div>
       </div>
     </div>
@@ -229,197 +108,34 @@
         <button type="button" class="type-btn" id="btnInc" onclick="setType('inc')">Kirim (+)</button>
       </div>
       <div class="cats" id="cats"></div>
-      <input type="text" id="titleInput" placeholder="Nima uchun? (masalan: Tushlik, Oylik)" />
-      <input type="number" id="amountInput" placeholder="Summa (masalan: 25000)" />
+      <input type="text" id="titleInput" data-i18n-ph="titlePh" placeholder="" />
+      <input type="number" id="amountInput" data-i18n-ph="amountPh" placeholder="" />
       <div class="modal-actions">
-        <button type="button" class="btn-cancel" onclick="closeModal()">Bekor</button>
-        <button type="button" class="btn-save" onclick="saveItem()">Saqlash</button>
+        <button type="button" class="btn-cancel" data-i18n="cancel" onclick="closeModal()">Bekor</button>
+        <button type="button" class="btn-save" data-i18n="save" onclick="saveItem()">Saqlash</button>
       </div>
     </div>
   </div>
 
   <script>
     const STORAGE_KEY = 'byudjet_items_v1';
-    const CATS = {
-      exp: ['Oziq-ovqat', 'Transport', 'Kommunal', 'Kiyim', 'Sog‘liq', 'Boshqa'],
-      inc: ['Oylik', 'Qo‘shimcha', 'Boshqa']
-    };
-    let items = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
-    let currentType = 'exp';
-    let currentCat = '';
-    let editingId = null;
+    const LANG_KEY = 'byudjet_lang';
+    const RTL = ['ar', 'fa'];
 
-    function formatNum(n) {
-      return Number(n).toLocaleString('ru-RU').replace(/,/g, ' ');
-    }
+    const LOCALES = { uz: 'uz-UZ', ru: 'ru-RU', en: 'en-US', ar: 'ar', zh: 'zh-CN', tr: 'tr-TR', kk: 'kk-KZ', tg: 'tg-TJ', ky: 'ky-KG', fa: 'fa-IR', ko: 'ko-KR', ja: 'ja-JP', de: 'de-DE', fr: 'fr-FR', es: 'es-ES', hi: 'hi-IN' };
 
-    function renderCats() {
-      const box = document.getElementById('cats');
-      box.innerHTML = CATS[currentType].map((c, idx) =>
-        '<button type="button" class="cat-btn' + (c === currentCat ? ' active' : '') + '" onclick="pickCat(' + idx + ')">' + c + '</button>'
-      ).join('');
-    }
-
-    function pickCat(idx) {
-      currentCat = CATS[currentType][idx];
-      renderCats();
-    }
-
-    function openModal(item = null) {
-      const titleInput = document.getElementById('titleInput');
-      const amountInput = document.getElementById('amountInput');
-
-      if (item) {
-        editingId = String(item.id);
-        document.getElementById('modalTitle').textContent = 'Yozuvni tahrirlash';
-        currentCat = '';
-        setType(item.type === 'inc' ? 'inc' : 'exp');
-        if (item.category && CATS[currentType].includes(item.category)) {
-          currentCat = item.category;
-          renderCats();
-        }
-        titleInput.value = item.title || '';
-        amountInput.value = Number(item.amount) || '';
-      } else {
-        editingId = null;
-        document.getElementById('modalTitle').textContent = 'Yangi yozuv';
-        currentCat = '';
-        setType('exp');
-        titleInput.value = '';
-        amountInput.value = '';
-      }
-
-      document.getElementById('modalBg').classList.add('active');
-      amountInput.focus();
-    }
-
-    function openEditModal(id) {
-      const target = items.find(i => String(i.id) === String(id));
-      if (!target) return;
-      openModal(target);
-    }
-
-    function closeModal() {
-      document.getElementById('modalBg').classList.remove('active');
-      document.getElementById('titleInput').value = '';
-      document.getElementById('amountInput').value = '';
-      editingId = null;
-    }
-
-    function setType(type) {
-      currentType = type === 'inc' ? 'inc' : 'exp';
-      if (!CATS[currentType].includes(currentCat)) {
-        currentCat = CATS[currentType][0];
-      }
-      document.getElementById('btnExp').className = 'type-btn' + (currentType === 'exp' ? ' active-exp' : '');
-      document.getElementById('btnInc').className = 'type-btn' + (currentType === 'inc' ? ' active-inc' : '');
-      renderCats();
-    }
-
-    function saveItem() {
-      const title = document.getElementById('titleInput').value.trim();
-      const amount = Number(document.getElementById('amountInput').value);
-      if (!title || !Number.isFinite(amount) || amount <= 0) return;
-
-      if (editingId !== null) {
-        items = items.map(i => {
-          if (String(i.id) === String(editingId)) {
-            return {
-              ...i,
-              title,
-              amount,
-              type: currentType,
-              category: currentCat
-            };
-          }
-          return i;
-        });
-      } else {
-        const now = new Date();
-        const dateStr = now.toLocaleDateString('uz-UZ') + ' ' + now.toLocaleTimeString('uz-UZ', { hour: '2-digit', minute: '2-digit' });
-
-        items.unshift({
-          id: Date.now() + '_' + Math.random().toString(36).slice(2, 7),
-          title,
-          amount,
-          type: currentType,
-          category: currentCat,
-          date: dateStr
-        });
-      }
-
-      saveAndRender();
-      closeModal();
-    }
-
-    function deleteItem(event, id) {
-      event.stopPropagation();
-      items = items.filter(i => String(i.id) !== String(id));
-      if (String(editingId) === String(id)) {
-        closeModal();
-      }
-      saveAndRender();
-    }
-
-    function clearAll() {
-      if (!items.length) return;
-      items = [];
-      closeModal();
-      saveAndRender();
-    }
-
-    function saveAndRender() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
-      render();
-    }
-
-    function render() {
-      const listEl = document.getElementById('list');
-      let inc = 0, exp = 0;
-
-      items.forEach(i => {
-        const amt = Number(i.amount) || 0;
-        if (i.type === 'inc') inc += amt;
-        else exp += amt;
-      });
-
-      const balance = inc - exp;
-      document.getElementById('balance').textContent = formatNum(balance) + ' so‘m';
-      document.getElementById('totalInc').textContent = '+' + formatNum(inc);
-      document.getElementById('totalExp').textContent = '-' + formatNum(exp);
-
-      if (!items.length) {
-        listEl.innerHTML = '<div class="empty">Hali yozuv yo‘q.<br/>Pastdagi <b>+</b> tugmasini bosib birinchi yozuvni qo‘shing.</div>';
-        return;
-      }
-
-      listEl.innerHTML = items.map(i => {
-        const safeId = encodeURIComponent(String(i.id));
-        const isInc = i.type === 'inc';
-        const catHtml = i.category ? '<span class="item-cat">' + i.category + '</span> · ' : '';
-        return `
-          <div class="item" onclick="openEditModal(decodeURIComponent('${safeId}'))">
-            <div>
-              <div class="item-title">${i.title}</div>
-              <div class="item-date">${catHtml}${i.date}</div>
-            </div>
-            <div class="item-right">
-              <div class="item-sum ${isInc ? 'inc' : 'exp'}">
-                ${isInc ? '+' : '-'}${formatNum(i.amount)}
-              </div>
-              <button class="del-btn" onclick="deleteItem(event, decodeURIComponent('${safeId}'))">✕</button>
-            </div>
-          </div>
-        `;
-      }).join('');
-    }
-
-    if ('serviceWorker' in navigator) {
-      navigator.serviceWorker.register('sw.js').catch(() => {});
-    }
-
-    setType('exp');
-    render();
-  </script>
-</body>
-</html>
+    const T = {
+      uz: {
+        clear: 'Tozalash', balance: 'Jami qoldiq', income: 'Kirim', expense: 'Chiqim', currency: 'so‘m',
+        empty: 'Hali yozuv yo‘q.<br/>Pastdagi <b>+</b> tugmasini bosib birinchi yozuvni qo‘shing.',
+        newEntry: 'Yangi yozuv', editEntry: 'Yozuvni tahrirlash',
+        expBtn: 'Chiqim (-)', incBtn: 'Kirim (+)',
+        titlePh: 'Nima uchun? (masalan: Tushlik, Oylik)', amountPh: 'Summa (masalan: 25000)',
+        cancel: 'Bekor', save: 'Saqlash',
+        food: 'Oziq-ovqat', transport: 'Transport', utilities: 'Kommunal', clothes: 'Kiyim', health: 'Sog‘liq', other: 'Boshqa',
+        salary: 'Oylik', extra: 'Qo‘shimcha', otherInc: 'Boshqa'
+      },
+      ru: {
+        clear: 'Очистить', balance: 'Общий остаток', income: 'Доход', expense: 'Расход', currency: 'сум',
+        empty: 'Записей пока нет.<br/>Нажмите <b>+</b> внизу, чтобы добавить первую запись.',
+        newEntry: 'Новая запи
