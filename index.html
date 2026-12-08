@@ -36,7 +36,7 @@
     .inc { color: #16a34a; }
     .exp { color: #dc2626; }
     .del-btn { background: #fee2e2; color: #dc2626; border: none; width: 30px; height: 30px; border-radius: 8px; font-weight: 700; cursor: pointer; }
-    .fab { position: fixed; right: 20px; bottom: 22px; width: 58px; height: 58px; border-radius: 50%; background: #2563eb; color: #fff; border: none; font-size: 30px; box-shadow: 0 10px 25px rgba(37, 99, 235, 0.4); cursor: pointer; }
+    .fab { position: fixed; right: 20px; bottom: 22px; width: 58px; height: 58px; border-radius: 50%; background: #2563eb; color: #fff; border: none; font-size: 30px; box-shadow: 0 10px 25px rgba(37, 99, 235, 0.4); cursor: pointer; z-index: 10; }
     html[dir="rtl"] .fab { right: auto; left: 20px; }
     .modal-bg { display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.55); align-items: flex-end; z-index: 20; }
     .modal-bg.active { display: flex; }
@@ -59,7 +59,7 @@
 <body>
   <div class="header">
     <div class="top-row">
-      <div class="app-title">Byudjet</div>
+      <div class="app-title" id="appTitle">Byudjet</div>
       <div class="top-actions">
         <select class="lang-select" id="langSelect" onchange="setLang(this.value)">
           <option value="uz">O‘zbekcha</option>
@@ -79,7 +79,7 @@
           <option value="es">Español</option>
           <option value="hi">हिन्दी</option>
         </select>
-        <button class="clear-btn" data-i18n="clear" onclick="clearAll()">Tozalash</button>
+        <button type="button" class="clear-btn" data-i18n="clear" onclick="clearAll()">Tozalash</button>
       </div>
     </div>
     <div class="balance-label" data-i18n="balance">Jami qoldiq</div>
@@ -98,9 +98,9 @@
 
   <div class="list" id="list"></div>
 
-  <button class="fab" onclick="openModal()">+</button>
+  <button type="button" class="fab" onclick="openModal()">+</button>
 
-  <div class="modal-bg" id="modalBg">
+  <div class="modal-bg" id="modalBg" onclick="onBgClick(event)">
     <div class="modal">
       <h3 id="modalTitle">Yangi yozuv</h3>
       <div class="type-switch">
@@ -122,20 +122,284 @@
     const LANG_KEY = 'byudjet_lang';
     const RTL = ['ar', 'fa'];
 
-    const LOCALES = { uz: 'uz-UZ', ru: 'ru-RU', en: 'en-US', ar: 'ar', zh: 'zh-CN', tr: 'tr-TR', kk: 'kk-KZ', tg: 'tg-TJ', ky: 'ky-KG', fa: 'fa-IR', ko: 'ko-KR', ja: 'ja-JP', de: 'de-DE', fr: 'fr-FR', es: 'es-ES', hi: 'hi-IN' };
+    const LOCALES = {
+      uz: 'uz-UZ', ru: 'ru-RU', en: 'en-US', ar: 'ar', zh: 'zh-CN',
+      tr: 'tr-TR', kk: 'kk-KZ', tg: 'tg-TJ', ky: 'ky-KG', fa: 'fa-IR',
+      ko: 'ko-KR', ja: 'ja-JP', de: 'de-DE', fr: 'fr-FR', es: 'es-ES', hi: 'hi-IN'
+    };
+
+    const FALLBACK = {
+      clear: 'Tozalash', balance: 'Jami qoldiq', income: 'Kirim', expense: 'Chiqim', currency: 'so‘m',
+      empty: 'Hali yozuv yo‘q.<br/>Pastdagi <b>+</b> tugmasini bosib birinchi yozuvni qo‘shing.',
+      newEntry: 'Yangi yozuv', editEntry: 'Yozuvni tahrirlash',
+      expBtn: 'Chiqim (-)', incBtn: 'Kirim (+)',
+      titlePh: 'Nima uchun? (masalan: Tushlik, Oylik)', amountPh: 'Summa (masalan: 25000)',
+      cancel: 'Bekor', save: 'Saqlash',
+      confirmClear: 'Barcha yozuvlarni o‘chirmoqchimisiz?',
+      food: 'Oziq-ovqat', transport: 'Transport', utilities: 'Kommunal', clothes: 'Kiyim', health: 'Sog‘liq', other: 'Boshqa',
+      salary: 'Oylik', extra: 'Qo‘shimcha', otherInc: 'Boshqa'
+    };
 
     const T = {
-      uz: {
-        clear: 'Tozalash', balance: 'Jami qoldiq', income: 'Kirim', expense: 'Chiqim', currency: 'so‘m',
-        empty: 'Hali yozuv yo‘q.<br/>Pastdagi <b>+</b> tugmasini bosib birinchi yozuvni qo‘shing.',
-        newEntry: 'Yangi yozuv', editEntry: 'Yozuvni tahrirlash',
-        expBtn: 'Chiqim (-)', incBtn: 'Kirim (+)',
-        titlePh: 'Nima uchun? (masalan: Tushlik, Oylik)', amountPh: 'Summa (masalan: 25000)',
-        cancel: 'Bekor', save: 'Saqlash',
-        food: 'Oziq-ovqat', transport: 'Transport', utilities: 'Kommunal', clothes: 'Kiyim', health: 'Sog‘liq', other: 'Boshqa',
-        salary: 'Oylik', extra: 'Qo‘shimcha', otherInc: 'Boshqa'
-      },
+      uz: { ...FALLBACK },
       ru: {
         clear: 'Очистить', balance: 'Общий остаток', income: 'Доход', expense: 'Расход', currency: 'сум',
         empty: 'Записей пока нет.<br/>Нажмите <b>+</b> внизу, чтобы добавить первую запись.',
-        newEntry: 'Новая запи
+        newEntry: 'Новая запись', editEntry: 'Редактировать запись',
+        expBtn: 'Расход (-)', incBtn: 'Доход (+)',
+        titlePh: 'За что? (например: Обед, Зарплата)', amountPh: 'Сумма (например: 25000)',
+        cancel: 'Отмена', save: 'Сохранить',
+        confirmClear: 'Удалить все записи?',
+        food: 'Еда', transport: 'Транспорт', utilities: 'Коммуналка', clothes: 'Одежда', health: 'Здоровье', other: 'Другое',
+        salary: 'Зарплата', extra: 'Подработка', otherInc: 'Другое'
+      },
+      en: {
+        clear: 'Clear', balance: 'Total Balance', income: 'Income', expense: 'Expense', currency: 'UZS',
+        empty: 'No entries yet.<br/>Tap <b>+</b> below to add your first entry.',
+        newEntry: 'New Entry', editEntry: 'Edit Entry',
+        expBtn: 'Expense (-)', incBtn: 'Income (+)',
+        titlePh: 'What for? (e.g. Lunch, Salary)', amountPh: 'Amount (e.g. 25000)',
+        cancel: 'Cancel', save: 'Save',
+        confirmClear: 'Delete all entries?',
+        food: 'Food', transport: 'Transport', utilities: 'Utilities', clothes: 'Clothes', health: 'Health', other: 'Other',
+        salary: 'Salary', extra: 'Extra', otherInc: 'Other'
+      },
+      ar: {
+        clear: 'مسح', balance: 'الرصيد الإجمالي', income: 'الدخل', expense: 'المصروف', currency: 'سوم',
+        empty: 'لا توجد سجلات بعد.<br/>اضغط على <b>+</b> بالأسفل لإضافة أول سجل.',
+        newEntry: 'سجل جديد', editEntry: 'تعديل السجل',
+        expBtn: 'مصروف (-)', incBtn: 'دخل (+)',
+        titlePh: 'ما السبب؟ (مثلاً: غداء، راتب)', amountPh: 'المبلغ (مثلاً: 25000)',
+        cancel: 'إلغاء', save: 'حفظ',
+        confirmClear: 'هل تريد حذف جميع السجلات؟',
+        food: 'طعام', transport: 'مواصلات', utilities: 'فواتير', clothes: 'ملابس', health: 'صحة', other: 'أخرى',
+        salary: 'راتب', extra: 'إضافي', otherInc: 'أخرى'
+      },
+      tr: {
+        clear: 'Temizle', balance: 'Toplam Bakiye', income: 'Gelir', expense: 'Gider', currency: 'so‘m',
+        empty: 'Henüz kayıt yok.<br/>İlk kaydı eklemek için alttaki <b>+</b> butonuna basın.',
+        newEntry: 'Yeni Kayıt', editEntry: 'Kaydı Düzenle',
+        expBtn: 'Gider (-)', incBtn: 'Gelir (+)',
+        titlePh: 'Ne için? (ör. Öğle yemeği, Maaş)', amountPh: 'Tutar (ör. 25000)',
+        cancel: 'İptal', save: 'Kaydet',
+        confirmClear: 'Tüm kayıtlar silinsin mi?',
+        food: 'Gıda', transport: 'Ulaşım', utilities: 'Faturalar', clothes: 'Giyim', health: 'Sağlık', other: 'Diğer',
+        salary: 'Maaş', extra: 'Ek gelir', otherInc: 'Diğer'
+      }
+    };
+
+    const CATS_BY_TYPE = {
+      exp: ['food', 'transport', 'utilities', 'clothes', 'health', 'other'],
+      inc: ['salary', 'extra', 'otherInc']
+    };
+
+    let currentLang = localStorage.getItem(LANG_KEY) || 'uz';
+    if (!T[currentLang]) currentLang = 'uz';
+
+    let items = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+    let currentType = 'exp';
+    let currentCat = 'food';
+    let editingId = null;
+
+    function tr(key) {
+      const dict = T[currentLang] || FALLBACK;
+      return dict[key] || FALLBACK[key] || key;
+    }
+
+    function applyLangUI() {
+      document.documentElement.lang = currentLang;
+      document.documentElement.dir = RTL.includes(currentLang) ? 'rtl' : 'ltr';
+      document.getElementById('langSelect').value = currentLang;
+
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        el.innerHTML = tr(el.dataset.i18n);
+      });
+      document.querySelectorAll('[data-i18n-ph]').forEach(el => {
+        el.placeholder = tr(el.dataset.i18nPh);
+      });
+
+      document.getElementById('btnExp').textContent = tr('expBtn');
+      document.getElementById('btnInc').textContent = tr('incBtn');
+      document.getElementById('modalTitle').textContent = editingId ? tr('editEntry') : tr('newEntry');
+      renderCats();
+      render();
+    }
+
+    function setLang(lang) {
+      currentLang = T[lang] ? lang : 'uz';
+      localStorage.setItem(LANG_KEY, currentLang);
+      applyLangUI();
+    }
+
+    function setType(type) {
+      currentType = type;
+      document.getElementById('btnExp').className = 'type-btn' + (type === 'exp' ? ' active-exp' : '');
+      document.getElementById('btnInc').className = 'type-btn' + (type === 'inc' ? ' active-inc' : '');
+      const list = CATS_BY_TYPE[type];
+      if (!list.includes(currentCat)) currentCat = list[0];
+      renderCats();
+    }
+
+    function renderCats() {
+      const box = document.getElementById('cats');
+      box.innerHTML = '';
+      CATS_BY_TYPE[currentType].forEach(catKey => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'cat-btn' + (currentCat === catKey ? ' active' : '');
+        btn.textContent = tr(catKey);
+        btn.onclick = () => {
+          currentCat = catKey;
+          renderCats();
+        };
+        box.appendChild(btn);
+      });
+    }
+
+    function openModal(id = null) {
+      editingId = id;
+      const titleInput = document.getElementById('titleInput');
+      const amountInput = document.getElementById('amountInput');
+
+      if (id) {
+        const found = items.find(x => x.id === id);
+        if (!found) return;
+        setType(found.type);
+        currentCat = found.cat || CATS_BY_TYPE[found.type][0];
+        titleInput.value = found.title;
+        amountInput.value = found.amount;
+        document.getElementById('modalTitle').textContent = tr('editEntry');
+      } else {
+        setType('exp');
+        currentCat = CATS_BY_TYPE.exp[0];
+        titleInput.value = '';
+        amountInput.value = '';
+        document.getElementById('modalTitle').textContent = tr('newEntry');
+      }
+
+      renderCats();
+      document.getElementById('modalBg').classList.add('active');
+      titleInput.focus();
+    }
+
+    function closeModal() {
+      document.getElementById('modalBg').classList.remove('active');
+      editingId = null;
+    }
+
+    function onBgClick(e) {
+      if (e.target.id === 'modalBg') closeModal();
+    }
+
+    function saveItem() {
+      const title = document.getElementById('titleInput').value.trim();
+      const amount = Number(document.getElementById('amountInput').value);
+
+      if (!title || !amount || amount <= 0) return;
+
+      if (editingId) {
+        items = items.map(item =>
+          item.id === editingId
+            ? { ...item, title, amount, type: currentType, cat: currentCat }
+            : item
+        );
+      } else {
+        items.unshift({
+          id: Date.now(),
+          title,
+          amount,
+          type: currentType,
+          cat: currentCat,
+          date: new Date().toISOString()
+        });
+      }
+
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+      closeModal();
+      render();
+    }
+
+    function deleteItem(e, id) {
+      e.stopPropagation();
+      items = items.filter(item => item.id !== id);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+      render();
+    }
+
+    function clearAll() {
+      if (!items.length) return;
+      if (!confirm(tr('confirmClear'))) return;
+      items = [];
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+      render();
+    }
+
+    function formatNum(num) {
+      const loc = LOCALES[currentLang] || 'uz-UZ';
+      return Number(num).toLocaleString(loc);
+    }
+
+    function formatDate(iso) {
+      try {
+        const loc = LOCALES[currentLang] || 'uz-UZ';
+        return new Date(iso).toLocaleDateString(loc, { day: '2-digit', month: 'short' });
+      } catch {
+        return '';
+      }
+    }
+
+    function render() {
+      let inc = 0;
+      let exp = 0;
+      items.forEach(i => {
+        if (i.type === 'inc') inc += Number(i.amount);
+        else exp += Number(i.amount);
+      });
+      const bal = inc - exp;
+
+      document.getElementById('balance').textContent = `${formatNum(bal)} ${tr('currency')}`;
+      document.getElementById('totalInc').textContent = `+${formatNum(inc)}`;
+      document.getElementById('totalExp').textContent = `-${formatNum(exp)}`;
+
+      const listEl = document.getElementById('list');
+      if (!items.length) {
+        listEl.innerHTML = `<div class="empty">${tr('empty')}</div>`;
+        return;
+      }
+
+      listEl.innerHTML = '';
+      items.forEach(item => {
+        const row = document.createElement('div');
+        row.className = 'item';
+        row.onclick = () => openModal(item.id);
+
+        const sign = item.type === 'inc' ? '+' : '-';
+        const sumClass = item.type === 'inc' ? 'inc' : 'exp';
+        const catLabel = item.cat ? `<span class="item-cat">${tr(item.cat)}</span> • ` : '';
+
+        row.innerHTML = `
+          <div>
+            <div class="item-title">${escapeHtml(item.title)}</div>
+            <div class="item-date">${catLabel}${formatDate(item.date)}</div>
+          </div>
+          <div class="item-right">
+            <div class="item-sum ${sumClass}">${sign}${formatNum(item.amount)}</div>
+            <button type="button" class="del-btn" onclick="deleteItem(event, ${item.id})">×</button>
+          </div>
+        `;
+        listEl.appendChild(row);
+      });
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    applyLangUI();
+  </script>
+</body>
+</html>
