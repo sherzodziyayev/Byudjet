@@ -79,6 +79,7 @@
     }
     .item-title { font-size: 15px; font-weight: 600; color: #0f172a; }
     .item-date { font-size: 12px; color: #94a3b8; margin-top: 4px; }
+    .item-cat { color: #2563eb; font-weight: 600; }
     .item-right { display: flex; align-items: center; gap: 10px; }
     .item-sum { font-size: 15px; font-weight: 700; }
     .inc { color: #16a34a; }
@@ -143,6 +144,24 @@
     }
     .type-btn.active-inc { background: #dcfce7; border-color: #16a34a; color: #15803d; }
     .type-btn.active-exp { background: #fee2e2; border-color: #dc2626; color: #b91c1c; }
+
+    .cats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .cat-btn {
+      padding: 8px 12px;
+      border-radius: 999px;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      font-size: 13px;
+      font-weight: 600;
+      color: #334155;
+      cursor: pointer;
+    }
+    .cat-btn.active { background: #2563eb; border-color: #2563eb; color: #fff; }
 
     input {
       width: 100%;
@@ -209,6 +228,7 @@
         <button type="button" class="type-btn active-exp" id="btnExp" onclick="setType('exp')">Chiqim (-)</button>
         <button type="button" class="type-btn" id="btnInc" onclick="setType('inc')">Kirim (+)</button>
       </div>
+      <div class="cats" id="cats"></div>
       <input type="text" id="titleInput" placeholder="Nima uchun? (masalan: Tushlik, Oylik)" />
       <input type="number" id="amountInput" placeholder="Summa (masalan: 25000)" />
       <div class="modal-actions">
@@ -220,12 +240,29 @@
 
   <script>
     const STORAGE_KEY = 'byudjet_items_v1';
+    const CATS = {
+      exp: ['Oziq-ovqat', 'Transport', 'Kommunal', 'Kiyim', 'Sog‘liq', 'Boshqa'],
+      inc: ['Oylik', 'Qo‘shimcha', 'Boshqa']
+    };
     let items = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
     let currentType = 'exp';
+    let currentCat = '';
     let editingId = null;
 
     function formatNum(n) {
       return Number(n).toLocaleString('ru-RU').replace(/,/g, ' ');
+    }
+
+    function renderCats() {
+      const box = document.getElementById('cats');
+      box.innerHTML = CATS[currentType].map((c, idx) =>
+        '<button type="button" class="cat-btn' + (c === currentCat ? ' active' : '') + '" onclick="pickCat(' + idx + ')">' + c + '</button>'
+      ).join('');
+    }
+
+    function pickCat(idx) {
+      currentCat = CATS[currentType][idx];
+      renderCats();
     }
 
     function openModal(item = null) {
@@ -235,12 +272,18 @@
       if (item) {
         editingId = String(item.id);
         document.getElementById('modalTitle').textContent = 'Yozuvni tahrirlash';
+        currentCat = '';
         setType(item.type === 'inc' ? 'inc' : 'exp');
+        if (item.category && CATS[currentType].includes(item.category)) {
+          currentCat = item.category;
+          renderCats();
+        }
         titleInput.value = item.title || '';
         amountInput.value = Number(item.amount) || '';
       } else {
         editingId = null;
         document.getElementById('modalTitle').textContent = 'Yangi yozuv';
+        currentCat = '';
         setType('exp');
         titleInput.value = '';
         amountInput.value = '';
@@ -265,8 +308,12 @@
 
     function setType(type) {
       currentType = type === 'inc' ? 'inc' : 'exp';
+      if (!CATS[currentType].includes(currentCat)) {
+        currentCat = CATS[currentType][0];
+      }
       document.getElementById('btnExp').className = 'type-btn' + (currentType === 'exp' ? ' active-exp' : '');
       document.getElementById('btnInc').className = 'type-btn' + (currentType === 'inc' ? ' active-inc' : '');
+      renderCats();
     }
 
     function saveItem() {
@@ -281,7 +328,8 @@
               ...i,
               title,
               amount,
-              type: currentType
+              type: currentType,
+              category: currentCat
             };
           }
           return i;
@@ -295,6 +343,7 @@
           title,
           amount,
           type: currentType,
+          category: currentCat,
           date: dateStr
         });
       }
@@ -347,11 +396,12 @@
       listEl.innerHTML = items.map(i => {
         const safeId = encodeURIComponent(String(i.id));
         const isInc = i.type === 'inc';
+        const catHtml = i.category ? '<span class="item-cat">' + i.category + '</span> · ' : '';
         return `
           <div class="item" onclick="openEditModal(decodeURIComponent('${safeId}'))">
             <div>
               <div class="item-title">${i.title}</div>
-              <div class="item-date">${i.date}</div>
+              <div class="item-date">${catHtml}${i.date}</div>
             </div>
             <div class="item-right">
               <div class="item-sum ${isInc ? 'inc' : 'exp'}">
@@ -368,6 +418,7 @@
       navigator.serviceWorker.register('sw.js').catch(() => {});
     }
 
+    setType('exp');
     render();
   </script>
 </body>
