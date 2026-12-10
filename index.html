@@ -12,32 +12,34 @@
 :root{--bg:#eef1f6;--c:#131b2e;--tx:#f1f4fb;--mu:#98a3bd;--bd:#26314a;--sh:#0b1220;--pt:#0f172a}
 body.d{--bg:#06080d;--c:#131a29;--bd:#242e45;--sh:#0d1320;--pt:#e8edf7}
 body.p{--c:rgba(10,14,24,.8);--bd:#ffffff33;--sh:rgba(10,14,24,.96);--pt:#fff;background-size:cover;background-position:center;background-attachment:fixed}
-body{background-color:var(--bg);color:var(--pt);font:16px system-ui,sans-serif;padding:0 16px 96px}
-header{display:flex;justify-content:space-between;align-items:center;padding:16px 0 10px}
-header b{font-size:24px;letter-spacing:-.5px}
+body{background-color:var(--bg);color:var(--pt);font:15px system-ui,sans-serif;padding:0 14px 90px}
+header{display:flex;justify-content:space-between;align-items:center;padding:14px 0 8px}
+header b{font-size:22px;letter-spacing:-.5px}
 header div{display:flex;gap:6px}
-select,input,button{font:inherit;color:var(--tx);background:var(--c);border:1px solid var(--bd);border-radius:10px;padding:8px}
-header select,header button{font-size:13px;padding:5px 9px}
+select,input,button{font:inherit;color:var(--tx);background:var(--c);border:1px solid var(--bd);border-radius:10px;padding:8px 10px}
+header select,header button{font-size:13px;padding:6px 10px}
 button{cursor:pointer;border:0}
-#tb{display:flex;gap:8px;margin-bottom:14px}
-#tb button{width:46px;padding:6px 0;font-size:15px}
-.c{background:var(--c);color:var(--tx);border-radius:18px;padding:16px;margin-bottom:12px;box-shadow:0 6px 18px rgba(15,23,42,.16)}
+#tb{display:flex;gap:8px;margin-bottom:12px}
+#tb button{width:42px;padding:5px 0;font-size:14px}
+.c{background:var(--c);color:var(--tx);border:1.5px solid #8c5a35;border-radius:14px;padding:10px 13px;margin-bottom:8px;box-shadow:0 5px 16px rgba(15,23,42,.15)}
 .b{background:linear-gradient(135deg,#1d2845,#0a0f1d)}
-small{display:block;color:var(--mu);font-size:14px}
-h1{font-size:34px;letter-spacing:-1px;margin-top:2px}
+small{display:block;color:var(--mu);font-size:12px}
+h1{font-size:24px;letter-spacing:-.6px;margin-top:1px}
 .r{display:flex;gap:10px}
 .r>*{flex:1}
 .i b,.income{color:#34d399}
 .e b,.expense{color:#fb7185}
-.i b,.e b{font-size:22px}
-.it{display:flex;align-items:center;gap:10px;background:var(--c);color:var(--tx);border-radius:14px;padding:12px;margin-bottom:8px}
+.i b,.e b{font-size:17px}
+.it{display:flex;align-items:center;gap:10px;background:var(--c);color:var(--tx);border:1.5px solid #8c5a35;border-radius:12px;padding:8px 11px;margin-bottom:6px;font-size:14px}
+.it small{font-size:11px}
 .it>div{flex:1}
-.it button{padding:4px 9px}
-.em{background:var(--c);color:var(--mu);border-radius:16px;text-align:center;padding:36px 16px;margin-top:6px}
-#fab{position:fixed;bottom:22px;left:50%;margin-left:-30px;width:60px;height:60px;border-radius:50%;background:#3d7bff;color:#fff;font-size:32px;box-shadow:0 8px 20px rgba(61,123,255,.4)}
+.it button{padding:3px 8px;font-size:13px}
+.em{background:var(--c);color:var(--mu);border:1.5px solid #8c5a35;border-radius:12px;text-align:center;padding:22px 14px;margin-top:6px;font-size:13px}
+#fab{position:fixed;bottom:20px;left:50%;margin-left:-27px;width:54px;height:54px;border-radius:50%;background:#3d7bff;color:#fff;font-size:28px;box-shadow:0 6px 18px rgba(61,123,255,.4)}
 #md{display:none;position:fixed;inset:0;background:#0009;align-items:flex-end}
 #md.show{display:flex}
-.sh{background:var(--sh);color:var(--tx);width:100%;border-radius:22px 22px 0 0;padding:16px;display:grid;gap:10px}
+.sh{background:var(--sh);color:var(--tx);width:100%;border-radius:20px 20px 0 0;padding:14px;display:grid;gap:9px}
+.sh h2{font-size:18px}
 button.on,.p{background:#3d7bff;color:#fff}
 .k{display:flex;flex-wrap:wrap;gap:6px}
 </style>
@@ -68,103 +70,4 @@ ar:["مسح","الرصيد الإجمالي","الدخل","المصروف","سو
 zh:["清除","总余额","收入","支出","苏姆","还没有记录。<br/>点击下方的 <b>+</b> 添加第一条记录。","新记录","编辑记录","用途？（例如：午餐、工资）","金额（例如：25000）","取消","保存","确定要删除所有记录吗？","餐饮","交通","水电费","衣物","健康","其他","工资","额外收入","其他"],
 tr:["Temizle","Toplam Bakiye","Gelir","Gider","so‘m","Henüz kayıt yok.<br/>İlk kaydı eklemek için alttaki <b>+</b> butonuna basın.","Yeni Kayıt","Kaydı Düzenle","Ne için? (ör. Öğle yemeği, Maaş)","Tutar (ör. 25000)","İptal","Kaydet","Tüm kayıtlar silinsin mi?","Gıda","Ulaşım","Faturalar","Giyim","Sağlık","Diğer","Maaş","Ek gelir","Diğer"],
 kk:["Тазалау","Жалпы қалдық","Кіріс","Шығыс","сум","Әзірге жазба жоқ.<br/>Бірінші жазбаны қосу үшін төмендегі <b>+</b> батырмасын басыңыз.","Жаңа жазба","Жазбаны өзгерту","Не үшін? (мысалы: Түскі ас, Жалақы)","Сома (мысалы: 25000)","Болдырмау","Сақтау","Барлық жазбаны өшіру керек пе?","Тамақ","Көлік","Коммуналдық","Киім","Денсаулық","Басқа","Жалақы","Қосымша","Басқа"],
-tg:["Тоза кардан","Бақияи умумӣ","Даромад","Хароҷот","сӯм","Ҳоло сабт нест.<br/>Барои иловаи аввалин сабт тугмаи <b>+</b>-ро дар поён пахш кунед.","Сабти нав","Таҳрири сабт","Барои чӣ? (масалан: Хӯроки нисфирӯзӣ, Маош)","Маблағ (масалан: 25000)","Бекор кардан","Сабт кардан","Ҳамаи сабтҳо нест карда шаванд?","Хӯрокворӣ","Нақлиёт","Коммуналӣ","Либос","Саломатӣ","Дигар","Маош","Иловагӣ","Дигар"],
-ky:["Тазалоо","Жалпы калдык","Киреше","Чыгаша","сом","Азырынча жазуу жок.<br/>Биринчи жазууну кошуу үчүн төмөнкү <b>+</b> баскычын басыңыз.","Жаңы жазуу","Жазууну өзгөртүү","Эмне үчүн? (мисалы: Түшкү тамак, Айлык)","Сумма (мисалы: 25000)","Жокко чыгаруу","Сактоо","Бардык жазуулар өчүрүлсүнбү?","Тамак-аш","Транспорт","Коммуналдык","Кийим","Ден соолук","Башка","Айлык","Кошумча","Башка"],
-fa:["پاک کردن","موجودی کل","درآمد","هزینه","سوم","هنوز ثبتی وجود ندارد.<br/>برای افزودن اولین مورد دکمه <b>+</b> در پایین را بزنید.","ثبت جدید","ویرایش مورد","بابت چه؟ (مثلاً: ناهار، حقوق)","مبلغ (مثلاً: 25000)","لغو","ذخیره","همه موارد حذف شوند؟","غذا","حمل‌ونقل","قبوض","لباس","سلامت","سایر","حقوق","اضافی","سایر"],
-ko:["지우기","총 잔액","수입","지출","숨","아직 내역이 없습니다.<br/>아래 <b>+</b> 버튼을 눌러 첫 내역을 추가하세요.","새 내역","내역 수정","내역 (예: 점심, 월급)","금액 (예: 25000)","취소","저장","모든 내역을 삭제할까요?","식비","교통","공과금","의류","건강","기타","월급","추가 수입","기타"],
-ja:["クリア","残高合計","収入","支出","スム","まだ記録がありません。<br/>下の <b>+</b> ボタンを押して最初の記録を追加してください。","新規記録","記録を編集","内容（例：昼食、給料）","金額（例：25000）","キャンセル","保存","すべての記録を削除しますか？","食費","交通費","光熱費","衣類","健康","その他","給料","副収入","その他"],
-de:["Leeren","Gesamtsaldo","Einnahmen","Ausgaben","UZS","Noch keine Einträge.<br/>Tippe unten auf <b>+</b>, um den ersten Eintrag hinzuzufügen.","Neuer Eintrag","Eintrag bearbeiten","Wofür? (z. B. Mittagessen, Gehalt)","Betrag (z. B. 25000)","Abbrechen","Speichern","Alle Einträge löschen?","Essen","Transport","Nebenkosten","Kleidung","Gesundheit","Sonstiges","Gehalt","Zusatz","Sonstiges"],
-fr:["Effacer","Solde total","Revenus","Dépenses","UZS","Aucune entrée pour le moment.<br/>Appuyez sur <b>+</b> en bas pour ajouter votre première entrée.","Nouvelle entrée","Modifier l’entrée","Pour quoi ? (ex. Déjeuner, Salaire)","Montant (ex. 25000)","Annuler","Enregistrer","Supprimer toutes les entrées ?","Nourriture","Transport","Charges","Vêtements","Santé","Autre","Salaire","Supplément","Autre"],
-es:["Limpiar","Saldo total","Ingresos","Gastos","UZS","Aún no hay registros.<br/>Toca <b>+</b> abajo para agregar el primero.","Nuevo registro","Editar registro","¿Por qué? (ej. Almuerzo, Salario)","Monto (ej. 25000)","Cancelar","Guardar","¿Eliminar todos los registros?","Comida","Transporte","Servicios","Ropa","Salud","Otro","Salario","Extra","Otro"],
-hi:["साफ़ करें","कुल शेष","आय","खर्च","सोम","अभी कोई एंट्री नहीं है।<br/>पहली एंट्री जोड़ने के लिए नीचे <b>+</b> दबाएँ।","नई एंट्री","एंट्री बदलें","किसलिए? (जैसे: लंच, वेतन)","राशि (जैसे: 25000)","रद्द करें","सहेजें","क्या सभी एंट्री हटा दें?","भोजन","आवागमन","बिल","कपड़े","स्वास्थ्य","अन्य","वेतन","अतिरिक्त","अन्य"]
-};
-const N={uz:"O'zbek",ru:"Русский",en:"English",ar:"العربية",zh:"中文",tr:"Türkçe",kk:"Қазақша",tg:"Тоҷикӣ",ky:"Кыргызча",fa:"فارسی",ko:"한국어",ja:"日本語",de:"Deutsch",fr:"Français",es:"Español",hi:"हिन्दी"};
-const $=i=>document.getElementById(i);
-const S=(k,v)=>{try{return v===undefined?localStorage.getItem("byu_"+k):localStorage.setItem("byu_"+k,v)}catch(e){return null}};
-const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c]);
-const fmt=n=>String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g," ");
-const EX=["food","transport","utilities","clothes","health","other"],IN=["salary","extra","otherInc"];
-let lang=S("lang"),items=[],type="expense",cat="",eid=null;
-if(!A[lang])lang="uz";
-try{items=JSON.parse(S("items")||"[]")}catch(e){items=[]}
-const t=k=>{const i=K.indexOf(k);return i<0?"":A[lang][i]};
-const save=()=>S("items",JSON.stringify(items));
-$("lg").innerHTML=Object.keys(N).map(l=>"<option value='"+l+"'>"+N[l]+"</option>").join("");
-$("lg").onchange=e=>setLang(e.target.value);
-function setLang(l){
-lang=l;S("lang",l);$("lg").value=l;
-document.documentElement.lang=l;
-document.documentElement.dir=(l=="ar"||l=="fa")?"rtl":"ltr";
-$("clr").textContent=t("clear");$("lb").textContent=t("balance");
-$("li").textContent=t("income");$("le").textContent=t("expense");
-$("bx").textContent=t("expense")+" (-)";$("bi").textContent=t("income")+" (+)";
-$("ti").placeholder=t("titlePh");$("am").placeholder=t("amountPh");
-$("cn").textContent=t("cancel");$("sv").textContent=t("save");
-render();drawCats();
-}
-function render(){
-let i=0,e=0;
-items.forEach(x=>{if(x.type=="income")i+=x.amount;else e+=x.amount});
-$("bal").textContent=fmt(i-e)+" "+t("currency");
-$("vi").textContent=fmt(i);$("ve").textContent=fmt(e);
-$("list").innerHTML=items.length?items.slice().reverse().map(x=>"<div class='it' data-id='"+x.id+"'><div><b>"+esc(x.title)+"</b><small>"+t(x.cat)+"</small></div><span class='"+x.type+"'>"+(x.type=="income"?"+":"-")+fmt(x.amount)+"</span><button data-d='"+x.id+"'>✕</button></div>").join(""):"<p class='em'>"+t("empty")+"</p>";
-}
-function drawCats(){
-$("bx").className=type=="expense"?"on":"";
-$("bi").className=type=="income"?"on":"";
-const L=type=="expense"?EX:IN;
-if(L.indexOf(cat)<0)cat=L[0];
-$("cats").innerHTML=L.map(c=>"<button data-c='"+c+"'"+(c==cat?" class='on'":"")+">"+t(c)+"</button>").join("");
-}
-function openM(id){
-eid=id;const x=items.find(o=>o.id==id);
-type=x?x.type:"expense";cat=x?x.cat:"";
-$("ti").value=x?x.title:"";$("am").value=x?x.amount:"";
-$("mt").textContent=t(x?"editEntry":"newEntry");
-drawCats();$("md").className="show";
-}
-const closeM=()=>{$("md").className=""};
-$("fab").onclick=()=>openM(null);
-$("cn").onclick=closeM;
-$("bx").onclick=()=>{type="expense";drawCats()};
-$("bi").onclick=()=>{type="income";drawCats()};
-$("cats").onclick=e=>{const c=e.target.dataset.c;if(c){cat=c;drawCats()}};
-$("sv").onclick=()=>{
-const title=$("ti").value.trim(),amount=parseFloat($("am").value);
-if(!title||!(amount>0))return;
-if(eid)Object.assign(items.find(o=>o.id==eid),{type:type,cat:cat,title:title,amount:amount});
-else items.push({id:Date.now(),type:type,cat:cat,title:title,amount:amount});
-save();render();closeM();
-};
-$("list").onclick=e=>{
-const d=e.target.dataset.d;
-if(d){items=items.filter(o=>o.id!=d);save();render();return}
-const r=e.target.closest(".it");if(r)openM(r.dataset.id);
-};
-$("clr").onclick=()=>{if(confirm(t("confirmClear"))){items=[];save();render()}};
-function theme(m,d){
-document.body.className=m=="d"?"d":m=="p"?"p":"";
-document.body.style.backgroundImage=(m=="p"&&d)?"url("+d+")":"";
-S("theme",m);
-}
-$("td").onclick=()=>theme("d");
-$("tl").onclick=()=>theme("l");
-$("tp").onclick=()=>$("fi").click();
-$("fi").onchange=e=>{
-const f=e.target.files[0];if(!f)return;
-const im=new Image(),u=URL.createObjectURL(f);
-im.onload=()=>{
-const k=Math.min(1,1080/Math.max(im.width,im.height)),c=document.createElement("canvas");
-c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);
-c.getContext("2d").drawImage(im,0,0,c.width,c.height);
-const d=c.toDataURL("image/jpeg",.7);
-S("bg",d);theme("p",d);URL.revokeObjectURL(u);
-};
-im.src=u;e.target.value="";
-};
-const m0=S("theme"),b0=S("bg");
-theme(m0=="d"?"d":(m0=="p"&&b0)?"p":"l",b0);
-setLang(lang);
-</script>
-</body>
-</html>
+tg:["Тоза кардан","Бақияи умумӣ","Даромад","Хароҷот","сӯм","Ҳоло сабт нест.<br/>Барои иловаи аввалин сабт тугмаи <b>+</b>-ро дар поён пахш кунед.","Сабти нав","Таҳрири сабт","Барои чӣ? (масалан: Хӯроки нисфирӯзӣ, Маош)","Маблағ (масалан: 25000)","Бекор кардан","Сабт кардан","Ҳамаи сабтҳо нест карда шаванд?","Хӯрокворӣ","Нақлиёт","Коммуналӣ","Либос","Саломатӣ
