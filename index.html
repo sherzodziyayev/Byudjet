@@ -1,168 +1,101 @@
-    const T = {
-      uz: { ...FALLBACK },
-      ru: {
-        clear: 'Очистить', balance: 'Общий остаток', income: 'Доход', expense: 'Расход', currency: 'сум',
-        empty: 'Записей пока нет.<br/>Нажмите <b>+</b> внизу, чтобы добавить первую запись.',
-        newEntry: 'Новая запись', editEntry: 'Редактировать запись',
-        expBtn: 'Расход (-)', incBtn: 'Доход (+)',
-        titlePh: 'За что? (например: Обед, Зарплата)', amountPh: 'Сумма (например: 25000)',
-        cancel: 'Отмена', save: 'Сохранить',
-        confirmClear: 'Удалить все записи?',
-        food: 'Еда', transport: 'Транспорт', utilities: 'Коммуналка', clothes: 'Одежда', health: 'Здоровье', other: 'Другое',
-        salary: 'Зарплата', extra: 'Подработка', otherInc: 'Другое'
-      },
-      en: {
-        clear: 'Clear', balance: 'Total Balance', income: 'Income', expense: 'Expense', currency: 'UZS',
-        empty: 'No entries yet.<br/>Tap <b>+</b> below to add your first entry.',
-        newEntry: 'New Entry', editEntry: 'Edit Entry',
-        expBtn: 'Expense (-)', incBtn: 'Income (+)',
-        titlePh: 'What for? (e.g. Lunch, Salary)', amountPh: 'Amount (e.g. 25000)',
-        cancel: 'Cancel', save: 'Save',
-        confirmClear: 'Delete all entries?',
-        food: 'Food', transport: 'Transport', utilities: 'Utilities', clothes: 'Clothes', health: 'Health', other: 'Other',
-        salary: 'Salary', extra: 'Extra', otherInc: 'Other'
-      },
-      ar: {
-        clear: 'مسح', balance: 'الرصيد الإجمالي', income: 'الدخل', expense: 'المصروف', currency: 'سوم',
-        empty: 'لا توجد سجلات بعد.<br/>اضغط على <b>+</b> بالأسفل لإضافة أول سجل.',
-        newEntry: 'سجل جديد', editEntry: 'تعديل السجل',
-        expBtn: 'مصروف (-)', incBtn: 'دخل (+)',
-        titlePh: 'ما السبب؟ (مثلاً: غداء، راتب)', amountPh: 'المبلغ (مثلاً: 25000)',
-        cancel: 'إلغاء', save: 'حفظ',
-        confirmClear: 'هل تريد حذف جميع السجلات؟',
-        food: 'طعام', transport: 'مواصلات', utilities: 'فواتير', clothes: 'ملابس', health: 'صحة', other: 'أخرى',
-        salary: 'راتب', extra: 'إضافي', otherInc: 'أخرى'
-      },
-      zh: {
-        clear: '清除', balance: '总余额', income: '收入', expense: '支出', currency: '苏姆',
-        empty: '还没有记录。<br/>点击下方的 <b>+</b> 添加第一条记录。',
-        newEntry: '新记录', editEntry: '编辑记录',
-        expBtn: '支出 (-)', incBtn: '收入 (+)',
-        titlePh: '用途？（例如：午餐、工资）', amountPh: '金额（例如：25000）',
-        cancel: '取消', save: '保存',
-        confirmClear: '确定要删除所有记录吗？',
-        food: '餐饮', transport: '交通', utilities: '水电费', clothes: '衣物', health: '健康', other: '其他',
-        salary: '工资', extra: '额外收入', otherInc: '其他'
-      },
-      tr: {
-        clear: 'Temizle', balance: 'Toplam Bakiye', income: 'Gelir', expense: 'Gider', currency: 'so‘m',
-        empty: 'Henüz kayıt yok.<br/>İlk kaydı eklemek için alttaki <b>+</b> butonuna basın.',
-        newEntry: 'Yeni Kayıt', editEntry: 'Kaydı Düzenle',
-        expBtn: 'Gider (-)', incBtn: 'Gelir (+)',
-        titlePh: 'Ne için? (ör. Öğle yemeği, Maaş)', amountPh: 'Tutar (ör. 25000)',
-        cancel: 'İptal', save: 'Kaydet',
-        confirmClear: 'Tüm kayıtlar silinsin mi?',
-        food: 'Gıda', transport: 'Ulaşım', utilities: 'Faturalar', clothes: 'Giyim', health: 'Sağlık', other: 'Diğer',
-        salary: 'Maaş', extra: 'Ek gelir', otherInc: 'Diğer'
-      },
-      kk: {
-        clear: 'Тазалау', balance: 'Жалпы қалдық', income: 'Кіріс', expense: 'Шығыс', currency: 'сум',
-        empty: 'Әзірге жазба жоқ.<br/>Бірінші жазбаны қосу үшін төмендегі <b>+</b> батырмасын басыңыз.',
-        newEntry: 'Жаңа жазба', editEntry: 'Жазбаны өзгерту',
-        expBtn: 'Шығыс (-)', incBtn: 'Кіріс (+)',
-        titlePh: 'Не үшін? (мысалы: Түскі ас, Жалақы)', amountPh: 'Сома (мысалы: 25000)',
-        cancel: 'Болдырмау', save: 'Сақтау',
-        confirmClear: 'Барлық жазбаны өшіру керек пе?',
-        food: 'Тамақ', transport: 'Көлік', utilities: 'Коммуналдық', clothes: 'Киім', health: 'Денсаулық', other: 'Басқа',
-        salary: 'Жалақы', extra: 'Қосымша', otherInc: 'Басқа'
-      },
-      tg: {
-        clear: 'Тоза кардан', balance: 'Бақияи умумӣ', income: 'Даромад', expense: 'Хароҷот', currency: 'сӯм',
-        empty: 'Ҳоло сабт нест.<br/>Барои иловаи аввалин сабт тугмаи <b>+</b>-ро дар поён пахш кунед.',
-        newEntry: 'Сабти нав', editEntry: 'Таҳрири сабт',
-        expBtn: 'Хароҷот (-)', incBtn: 'Даромад (+)',
-        titlePh: 'Барои чӣ? (масалан: Хӯроки нисфирӯзӣ, Маош)', amountPh: 'Маблағ (масалан: 25000)',
-        cancel: 'Бекор кардан', save: 'Сабт кардан',
-        confirmClear: 'Ҳамаи сабтҳо нест карда шаванд?',
-        food: 'Хӯрокворӣ', transport: 'Нақлиёт', utilities: 'Коммуналӣ', clothes: 'Либос', health: 'Саломатӣ', other: 'Дигар',
-        salary: 'Маош', extra: 'Иловагӣ', otherInc: 'Дигар'
-      },
-      ky: {
-        clear: 'Тазалоо', balance: 'Жалпы калдык', income: 'Киреше', expense: 'Чыгаша', currency: 'сом',
-        empty: 'Азырынча жазуу жок.<br/>Биринчи жазууну кошуу үчүн төмөнкү <b>+</b> баскычын басыңыз.',
-        newEntry: 'Жаңы жазуу', editEntry: 'Жазууну өзгөртүү',
-        expBtn: 'Чыгаша (-)', incBtn: 'Киреше (+)',
-        titlePh: 'Эмне үчүн? (мисалы: Түшкү тамак, Айлык)', amountPh: 'Сумма (мисалы: 25000)',
-        cancel: 'Жокко чыгаруу', save: 'Сактоо',
-        confirmClear: 'Бардык жазуулар өчүрүлсүнбү?',
-        food: 'Тамак-аш', transport: 'Транспорт', utilities: 'Коммуналдык', clothes: 'Кийим', health: 'Ден соолук', other: 'Башка',
-        salary: 'Айлык', extra: 'Кошумча', otherInc: 'Башка'
-      },
-      fa: {
-        clear: 'پاک کردن', balance: 'موجودی کل', income: 'درآمد', expense: 'هزینه', currency: 'سوم',
-        empty: 'هنوز ثبتی وجود ندارد.<br/>برای افزودن اولین مورد دکمه <b>+</b> در پایین را بزنید.',
-        newEntry: 'ثبت جدید', editEntry: 'ویرایش مورد',
-        expBtn: 'هزینه (-)', incBtn: 'درآمد (+)',
-        titlePh: 'بابت چه؟ (مثلاً: ناهار، حقوق)', amountPh: 'مبلغ (مثلاً: 25000)',
-        cancel: 'لغو', save: 'ذخیره',
-        confirmClear: 'همه موارد حذف شوند؟',
-        food: 'غذا', transport: 'حمل‌ونقل', utilities: 'قبوض', clothes: 'لباس', health: 'سلامت', other: 'سایر',
-        salary: 'حقوق', extra: 'اضافی', otherInc: 'سایر'
-      },
-      ko: {
-        clear: '지우기', balance: '총 잔액', income: '수입', expense: '지출', currency: '숨',
-        empty: '아직 내역이 없습니다.<br/>아래 <b>+</b> 버튼을 눌러 첫 내역을 추가하세요.',
-        newEntry: '새 내역', editEntry: '내역 수정',
-        expBtn: '지출 (-)', incBtn: '수입 (+)',
-        titlePh: '내역 (예: 점심, 월급)', amountPh: '금액 (예: 25000)',
-        cancel: '취소', save: '저장',
-        confirmClear: '모든 내역을 삭제할까요?',
-        food: '식비', transport: '교통', utilities: '공과금', clothes: '의류', health: '건강', other: '기타',
-        salary: '월급', extra: '추가 수입', otherInc: '기타'
-      },
-      ja: {
-        clear: 'クリア', balance: '残高合計', income: '収入', expense: '支出', currency: 'スム',
-        empty: 'まだ記録がありません。<br/>下の <b>+</b> ボタンを押して最初の記録を追加してください。',
-        newEntry: '新規記録', editEntry: '記録を編集',
-        expBtn: '支出 (-)', incBtn: '収入 (+)',
-        titlePh: '内容（例：昼食、給料）', amountPh: '金額（例：25000）',
-        cancel: 'キャンセル', save: '保存',
-        confirmClear: 'すべての記録を削除しますか？',
-        food: '食費', transport: '交通費', utilities: '光熱費', clothes: '衣類', health: '健康', other: 'その他',
-        salary: '給料', extra: '副収入', otherInc: 'その他'
-      },
-      de: {
-        clear: 'Leeren', balance: 'Gesamtsaldo', income: 'Einnahmen', expense: 'Ausgaben', currency: 'UZS',
-        empty: 'Noch keine Einträge.<br/>Tippe unten auf <b>+</b>, um den ersten Eintrag hinzuzufügen.',
-        newEntry: 'Neuer Eintrag', editEntry: 'Eintrag bearbeiten',
-        expBtn: 'Ausgabe (-)', incBtn: 'Einnahme (+)',
-        titlePh: 'Wofür? (z. B. Mittagessen, Gehalt)', amountPh: 'Betrag (z. B. 25000)',
-        cancel: 'Abbrechen', save: 'Speichern',
-        confirmClear: 'Alle Einträge löschen?',
-        food: 'Essen', transport: 'Transport', utilities: 'Nebenkosten', clothes: 'Kleidung', health: 'Gesundheit', other: 'Sonstiges',
-        salary: 'Gehalt', extra: 'Zusatz', otherInc: 'Sonstiges'
-      },
-      fr: {
-        clear: 'Effacer', balance: 'Solde total', income: 'Revenus', expense: 'Dépenses', currency: 'UZS',
-        empty: 'Aucune entrée pour le moment.<br/>Appuyez sur <b>+</b> en bas pour ajouter votre première entrée.',
-        newEntry: 'Nouvelle entrée', editEntry: 'Modifier l’entrée',
-        expBtn: 'Dépense (-)', incBtn: 'Revenu (+)',
-        titlePh: 'Pour quoi ? (ex. Déjeuner, Salaire)', amountPh: 'Montant (ex. 25000)',
-        cancel: 'Annuler', save: 'Enregistrer',
-        confirmClear: 'Supprimer toutes les entrées ?',
-        food: 'Nourriture', transport: 'Transport', utilities: 'Charges', clothes: 'Vêtements', health: 'Santé', other: 'Autre',
-        salary: 'Salaire', extra: 'Supplément', otherInc: 'Autre'
-      },
-      es: {
-        clear: 'Limpiar', balance: 'Saldo total', income: 'Ingresos', expense: 'Gastos', currency: 'UZS',
-        empty: 'Aún no hay registros.<br/>Toca <b>+</b> abajo para agregar el primero.',
-        newEntry: 'Nuevo registro', editEntry: 'Editar registro',
-        expBtn: 'Gasto (-)', incBtn: 'Ingreso (+)',
-        titlePh: '¿Por qué? (ej. Almuerzo, Salario)', amountPh: 'Monto (ej. 25000)',
-        cancel: 'Cancelar', save: 'Guardar',
-        confirmClear: '¿Eliminar todos los registros?',
-        food: 'Comida', transport: 'Transporte', utilities: 'Servicios', clothes: 'Ropa', health: 'Salud', other: 'Otro',
-        salary: 'Salario', extra: 'Extra', otherInc: 'Otro'
-      },
-      hi: {
-        clear: 'साफ़ करें', balance: 'कुल शेष', income: 'आय', expense: 'खर्च', currency: 'सोम',
-        empty: 'अभी कोई एंट्री नहीं है।<br/>पहली एंट्री जोड़ने के लिए नीचे <b>+</b> दबाएँ।',
-        newEntry: 'नई एंट्री', editEntry: 'एंट्री बदलें',
-        expBtn: 'खर्च (-)', incBtn: 'आय (+)',
-        titlePh: 'किसलिए? (जैसे: लंच, वेतन)', amountPh: 'राशि (जैसे: 25000)',
-        cancel: 'रद्द करें', save: 'सहेजें',
-        confirmClear: 'क्या सभी एंट्री हटा दें?',
-        food: 'भोजन', transport: 'आवागमन', utilities: 'बिल', clothes: 'कपड़े', health: 'स्वास्थ्य', other: 'अन्य',
-        salary: 'वेतन', extra: 'अतिरिक्त', otherInc: 'अन्य'
-      }
-    };
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Byudjet</title>
+<meta name="theme-color" content="#0b1120">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="1000023046.png">
+<link rel="apple-touch-icon" href="1000023046.png">
+<style>
+*{box-sizing:border-box;margin:0}
+body{background:#0b1120;color:#e8edf7;font:16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding-bottom:96px}
+header{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;font-size:20px}
+header div{display:flex;gap:8px}
+select,input,button{font:inherit;color:inherit}
+select{background:#16203a;border:1px solid #26335a;border-radius:10px;padding:6px}
+button{border:0;cursor:pointer}
+.g{background:#16203a;border-radius:10px;padding:6px 12px}
+main{padding:0 16px}
+.card{background:#16203a;border-radius:16px;padding:16px;margin-bottom:12px}
+.card small{display:block;color:#8d9bbd}
+h1{font-size:30px;margin-top:4px}
+.row{display:flex;gap:10px}
+.row>*{flex:1}
+.inc b,.income{color:#3ddc97}
+.exp b,.expense{color:#ff6b6b}
+.it{display:flex;align-items:center;gap:10px;background:#16203a;border-radius:14px;padding:12px;margin-bottom:8px}
+.it>div{flex:1;min-width:0}
+.it small{color:#8d9bbd;display:block}
+.em{text-align:center;color:#8d9bbd;padding:40px 10px}
+#fab{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);width:60px;height:60px;border-radius:50%;background:#3d7bff;font-size:32px;z-index:5}
+.md{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);align-items:flex-end;z-index:9}
+.md.on{display:flex}
+.sh{background:#0f1830;width:100%;border-radius:20px 20px 0 0;padding:16px;display:grid;gap:10px}
+input{background:#16203a;border:1px solid #26335a;border-radius:10px;padding:12px;width:100%}
+.t{background:#16203a;border-radius:10px;padding:10px}
+.t.on{background:#3d7bff}
+.cats{display:flex;flex-wrap:wrap;gap:6px}
+.cats button{background:#16203a;border-radius:20px;padding:6px 12px}
+.cats button.on{background:#3d7bff}
+.p{background:#3d7bff;border-radius:10px;padding:12px}
+.g,.p{text-align:center}
+</style>
+</head>
+<body>
+<header><b>Byudjet</b><div><select id="lg"></select><button id="clr" class="g"></button></div></header>
+<main>
+<div class="card"><small id="lb"></small><h1 id="bal"></h1></div>
+<div class="row"><div class="card inc"><small id="li"></small><b id="vi"></b></div><div class="card exp"><small id="le"></small><b id="ve"></b></div></div>
+<div id="list"></div>
+</main>
+<button id="fab">+</button>
+<div id="md" class="md"><div class="sh">
+<h2 id="mt"></h2>
+<div class="row"><button id="bx" class="t"></button><button id="bi" class="t"></button></div>
+<div id="cats" class="cats"></div>
+<input id="ti" maxlength="60">
+<input id="am" type="number" inputmode="numeric">
+<div class="row"><button id="cn" class="g"></button><button id="sv" class="p"></button></div>
+</div></div>
+<script>
+const K="clear balance income expense currency empty newEntry editEntry titlePh amountPh cancel save confirmClear food transport utilities clothes health other salary extra otherInc".split(" ");
+const A={
+uz:["Tozalash","Umumiy qoldiq","Daromad","Xarajat","so'm","Hozircha yozuv yo'q.<br/>Birinchi yozuvni qo'shish uchun pastdagi <b>+</b> tugmasini bosing.","Yangi yozuv","Yozuvni tahrirlash","Nima uchun? (masalan: Tushlik, Oylik)","Summa (masalan: 25000)","Bekor qilish","Saqlash","Barcha yozuvlar o'chirilsinmi?","Oziq-ovqat","Transport","Kommunal","Kiyim","Salomatlik","Boshqa","Oylik","Qo'shimcha","Boshqa"],
+ru:["Очистить","Общий остаток","Доход","Расход","сум","Записей пока нет.<br/>Нажмите <b>+</b> внизу, чтобы добавить первую запись.","Новая запись","Редактировать запись","За что? (например: Обед, Зарплата)","Сумма (например: 25000)","Отмена","Сохранить","Удалить все записи?","Еда","Транспорт","Коммуналка","Одежда","Здоровье","Другое","Зарплата","Подработка","Другое"],
+en:["Clear","Total Balance","Income","Expense","UZS","No entries yet.<br/>Tap <b>+</b> below to add your first entry.","New Entry","Edit Entry","What for? (e.g. Lunch, Salary)","Amount (e.g. 25000)","Cancel","Save","Delete all entries?","Food","Transport","Utilities","Clothes","Health","Other","Salary","Extra","Other"],
+ar:["مسح","الرصيد الإجمالي","الدخل","المصروف","سوم","لا توجد سجلات بعد.<br/>اضغط على <b>+</b> بالأسفل لإضافة أول سجل.","سجل جديد","تعديل السجل","ما السبب؟ (مثلاً: غداء، راتب)","المبلغ (مثلاً: 25000)","إلغاء","حفظ","هل تريد حذف جميع السجلات؟","طعام","مواصلات","فواتير","ملابس","صحة","أخرى","راتب","إضافي","أخرى"],
+zh:["清除","总余额","收入","支出","苏姆","还没有记录。<br/>点击下方的 <b>+</b> 添加第一条记录。","新记录","编辑记录","用途？（例如：午餐、工资）","金额（例如：25000）","取消","保存","确定要删除所有记录吗？","餐饮","交通","水电费","衣物","健康","其他","工资","额外收入","其他"],
+tr:["Temizle","Toplam Bakiye","Gelir","Gider","so‘m","Henüz kayıt yok.<br/>İlk kaydı eklemek için alttaki <b>+</b> butonuna basın.","Yeni Kayıt","Kaydı Düzenle","Ne için? (ör. Öğle yemeği, Maaş)","Tutar (ör. 25000)","İptal","Kaydet","Tüm kayıtlar silinsin mi?","Gıda","Ulaşım","Faturalar","Giyim","Sağlık","Diğer","Maaş","Ek gelir","Diğer"],
+kk:["Тазалау","Жалпы қалдық","Кіріс","Шығыс","сум","Әзірге жазба жоқ.<br/>Бірінші жазбаны қосу үшін төмендегі <b>+</b> батырмасын басыңыз.","Жаңа жазба","Жазбаны өзгерту","Не үшін? (мысалы: Түскі ас, Жалақы)","Сома (мысалы: 25000)","Болдырмау","Сақтау","Барлық жазбаны өшіру керек пе?","Тамақ","Көлік","Коммуналдық","Киім","Денсаулық","Басқа","Жалақы","Қосымша","Басқа"],
+tg:["Тоза кардан","Бақияи умумӣ","Даромад","Хароҷот","сӯм","Ҳоло сабт нест.<br/>Барои иловаи аввалин сабт тугмаи <b>+</b>-ро дар поён пахш кунед.","Сабти нав","Таҳрири сабт","Барои чӣ? (масалан: Хӯроки нисфирӯзӣ, Маош)","Маблағ (масалан: 25000)","Бекор кардан","Сабт кардан","Ҳамаи сабтҳо нест карда шаванд?","Хӯрокворӣ","Нақлиёт","Коммуналӣ","Либос","Саломатӣ","Дигар","Маош","Иловагӣ","Дигар"],
+ky:["Тазалоо","Жалпы калдык","Киреше","Чыгаша","сом","Азырынча жазуу жок.<br/>Биринчи жазууну кошуу үчүн төмөнкү <b>+</b> баскычын басыңыз.","Жаңы жазуу","Жазууну өзгөртүү","Эмне үчүн? (мисалы: Түшкү тамак, Айлык)","Сумма (мисалы: 25000)","Жокко чыгаруу","Сактоо","Бардык жазуулар өчүрүлсүнбү?","Тамак-аш","Транспорт","Коммуналдык","Кийим","Ден соолук","Башка","Айлык","Кошумча","Башка"],
+fa:["پاک کردن","موجودی کل","درآمد","هزینه","سوم","هنوز ثبتی وجود ندارد.<br/>برای افزودن اولین مورد دکمه <b>+</b> در پایین را بزنید.","ثبت جدید","ویرایش مورد","بابت چه؟ (مثلاً: ناهار، حقوق)","مبلغ (مثلاً: 25000)","لغو","ذخیره","همه موارد حذف شوند؟","غذا","حمل‌ونقل","قبوض","لباس","سلامت","سایر","حقوق","اضافی","سایر"],
+ko:["지우기","총 잔액","수입","지출","숨","아직 내역이 없습니다.<br/>아래 <b>+</b> 버튼을 눌러 첫 내역을 추가하세요.","새 내역","내역 수정","내역 (예: 점심, 월급)","금액 (예: 25000)","취소","저장","모든 내역을 삭제할까요?","식비","교통","공과금","의류","건강","기타","월급","추가 수입","기타"],
+ja:["クリア","残高合計","収入","支出","スム","まだ記録がありません。<br/>下の <b>+</b> ボタンを押して最初の記録を追加してください。","新規記録","記録を編集","内容（例：昼食、給料）","金額（例：25000）","キャンセル","保存","すべての記録を削除しますか？","食費","交通費","光熱費","衣類","健康","その他","給料","副収入","その他"],
+de:["Leeren","Gesamtsaldo","Einnahmen","Ausgaben","UZS","Noch keine Einträge.<br/>Tippe unten auf <b>+</b>, um den ersten Eintrag hinzuzufügen.","Neuer Eintrag","Eintrag bearbeiten","Wofür? (z. B. Mittagessen, Gehalt)","Betrag (z. B. 25000)","Abbrechen","Speichern","Alle Einträge löschen?","Essen","Transport","Nebenkosten","Kleidung","Gesundheit","Sonstiges","Gehalt","Zusatz","Sonstiges"],
+fr:["Effacer","Solde total","Revenus","Dépenses","UZS","Aucune entrée pour le moment.<br/>Appuyez sur <b>+</b> en bas pour ajouter votre première entrée.","Nouvelle entrée","Modifier l’entrée","Pour quoi ? (ex. Déjeuner, Salaire)","Montant (ex. 25000)","Annuler","Enregistrer","Supprimer toutes les entrées ?","Nourriture","Transport","Charges","Vêtements","Santé","Autre","Salaire","Supplément","Autre"],
+es:["Limpiar","Saldo total","Ingresos","Gastos","UZS","Aún no hay registros.<br/>Toca <b>+</b> abajo para agregar el primero.","Nuevo registro","Editar registro","¿Por qué? (ej. Almuerzo, Salario)","Monto (ej. 25000)","Cancelar","Guardar","¿Eliminar todos los registros?","Comida","Transporte","Servicios","Ropa","Salud","Otro","Salario","Extra","Otro"],
+hi:["साफ़ करें","कुल शेष","आय","खर्च","सोम","अभी कोई एंट्री नहीं है।<br/>पहली एंट्री जोड़ने के लिए नीचे <b>+</b> दबाएँ।","नई एंट्री","एंट्री बदलें","किसलिए? (जैसे: लंच, वेतन)","राशि (जैसे: 25000)","रद्द करें","सहेजें","क्या सभी एंट्री हटा दें?","भोजन","आवागमन","बिल","कपड़े","स्वास्थ्य","अन्य","वेतन","अतिरिक्त","अन्य"]
+};
+const N={uz:"O'zbek",ru:"Русский",en:"English",ar:"العربية",zh:"中文",tr:"Türkçe",kk:"Қазақша",tg:"Тоҷикӣ",ky:"Кыргызча",fa:"فارسی",ko:"한국어",ja:"日本語",de:"Deutsch",fr:"Français",es:"Español",hi:"हिन्दी"};
+const T={};for(const l in A)T[l]=Object.fromEntries(K.map((k,i)=>[k,A[l][i]]));
+const $=i=>document.getElementById(i);
+function ls(k,v){try{if(v===undefined)return localStorage.getItem("byu_"+k);localStorage.setItem("byu_"+k,v)}catch(e){return null}}
+const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const fmt=n=>String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g," ");
+const EX=["food","transport","utilities","clothes","health","other"],IN=["salary","extra","otherInc"];
+let lang=ls("lang"),items=[],type="expense",cat="",editId=null;
+if(!T[lang])lang="uz";
+try{items=JSON.parse(ls("items")||"[]")}catch(e){items=[]}
+const t=k=>T[lang][k]||"";
+const save=()=>ls("items",JSON.stringify(items));
+$("lg").innerHTML=Object.keys(N).map(l=>`<option value="${l}">${N[l]}</option>`).join("");
+$("lg").onchange=e=>setLang(e.target.value);
+function setLang(l){
+ lang=l;ls("lang",l);$("lg").value=l;
+ document.documentElement.lang=l;
+ document.documentElement.dir=(l=="ar"||l=="fa")?"rtl":"ltr";
+ $("clr").textContent=t("clear");$("lb").textContent=t("balance");
+ $(
