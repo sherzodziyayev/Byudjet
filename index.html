@@ -7,57 +7,44 @@
 <meta name="theme-color" content="#0b1120">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="1000023046.png">
-<link rel="apple-touch-icon" href="1000023046.png">
 <style>
 *{box-sizing:border-box;margin:0}
-body{background:#0b1120;color:#e8edf7;font:16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding-bottom:96px}
-header{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;font-size:20px}
+body{background:#0b1120;color:#e8edf7;font:16px system-ui,sans-serif;padding:0 16px 96px}
+header{display:flex;justify-content:space-between;align-items:center;padding:14px 0;font-size:20px}
 header div{display:flex;gap:8px}
-select,input,button{font:inherit;color:inherit}
-select{background:#16203a;border:1px solid #26335a;border-radius:10px;padding:6px}
-button{border:0;cursor:pointer}
-.g{background:#16203a;border-radius:10px;padding:6px 12px}
-main{padding:0 16px}
-.card{background:#16203a;border-radius:16px;padding:16px;margin-bottom:12px}
-.card small{display:block;color:#8d9bbd}
-h1{font-size:30px;margin-top:4px}
-.row{display:flex;gap:10px}
-.row>*{flex:1}
-.inc b,.income{color:#3ddc97}
-.exp b,.expense{color:#ff6b6b}
+select,input,button{font:inherit;color:inherit;background:#16203a;border:1px solid #26335a;border-radius:10px;padding:8px}
+button{cursor:pointer;border:0}
+.c{background:#16203a;border-radius:16px;padding:14px;margin-bottom:12px}
+small{display:block;color:#8d9bbd}
+h1{font-size:28px}
+.r{display:flex;gap:10px}
+.r>*{flex:1}
+.i b,.income{color:#3ddc97}
+.e b,.expense{color:#ff6b6b}
 .it{display:flex;align-items:center;gap:10px;background:#16203a;border-radius:14px;padding:12px;margin-bottom:8px}
-.it>div{flex:1;min-width:0}
-.it small{color:#8d9bbd;display:block}
-.em{text-align:center;color:#8d9bbd;padding:40px 10px}
-#fab{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);width:60px;height:60px;border-radius:50%;background:#3d7bff;font-size:32px;z-index:5}
-.md{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);align-items:flex-end;z-index:9}
-.md.on{display:flex}
+.it>div{flex:1}
+.em{text-align:center;color:#8d9bbd;padding:40px 0}
+#fab{position:fixed;bottom:22px;left:50%;margin-left:-30px;width:60px;height:60px;border-radius:50%;background:#3d7bff;font-size:32px}
+#md{display:none;position:fixed;inset:0;background:#0009;align-items:flex-end}
+#md.show{display:flex}
 .sh{background:#0f1830;width:100%;border-radius:20px 20px 0 0;padding:16px;display:grid;gap:10px}
-input{background:#16203a;border:1px solid #26335a;border-radius:10px;padding:12px;width:100%}
-.t{background:#16203a;border-radius:10px;padding:10px}
-.t.on{background:#3d7bff}
-.cats{display:flex;flex-wrap:wrap;gap:6px}
-.cats button{background:#16203a;border-radius:20px;padding:6px 12px}
-.cats button.on{background:#3d7bff}
-.p{background:#3d7bff;border-radius:10px;padding:12px}
-.g,.p{text-align:center}
+button.on,.p{background:#3d7bff}
+.k{display:flex;flex-wrap:wrap;gap:6px}
 </style>
 </head>
 <body>
-<header><b>Byudjet</b><div><select id="lg"></select><button id="clr" class="g"></button></div></header>
-<main>
-<div class="card"><small id="lb"></small><h1 id="bal"></h1></div>
-<div class="row"><div class="card inc"><small id="li"></small><b id="vi"></b></div><div class="card exp"><small id="le"></small><b id="ve"></b></div></div>
+<header><b>Byudjet</b><div><select id="lg"></select><button id="clr"></button></div></header>
+<div class="c"><small id="lb"></small><h1 id="bal"></h1></div>
+<div class="r"><div class="c i"><small id="li"></small><b id="vi"></b></div><div class="c e"><small id="le"></small><b id="ve"></b></div></div>
 <div id="list"></div>
-</main>
 <button id="fab">+</button>
-<div id="md" class="md"><div class="sh">
+<div id="md"><div class="sh">
 <h2 id="mt"></h2>
-<div class="row"><button id="bx" class="t"></button><button id="bi" class="t"></button></div>
-<div id="cats" class="cats"></div>
+<div class="r"><button id="bx"></button><button id="bi"></button></div>
+<div id="cats" class="k"></div>
 <input id="ti" maxlength="60">
 <input id="am" type="number" inputmode="numeric">
-<div class="row"><button id="cn" class="g"></button><button id="sv" class="p"></button></div>
+<div class="r"><button id="cn"></button><button id="sv" class="p"></button></div>
 </div></div>
 <script>
 const K="clear balance income expense currency empty newEntry editEntry titlePh amountPh cancel save confirmClear food transport utilities clothes health other salary extra otherInc".split(" ");
@@ -80,22 +67,70 @@ es:["Limpiar","Saldo total","Ingresos","Gastos","UZS","Aún no hay registros.<br
 hi:["साफ़ करें","कुल शेष","आय","खर्च","सोम","अभी कोई एंट्री नहीं है।<br/>पहली एंट्री जोड़ने के लिए नीचे <b>+</b> दबाएँ।","नई एंट्री","एंट्री बदलें","किसलिए? (जैसे: लंच, वेतन)","राशि (जैसे: 25000)","रद्द करें","सहेजें","क्या सभी एंट्री हटा दें?","भोजन","आवागमन","बिल","कपड़े","स्वास्थ्य","अन्य","वेतन","अतिरिक्त","अन्य"]
 };
 const N={uz:"O'zbek",ru:"Русский",en:"English",ar:"العربية",zh:"中文",tr:"Türkçe",kk:"Қазақша",tg:"Тоҷикӣ",ky:"Кыргызча",fa:"فارسی",ko:"한국어",ja:"日本語",de:"Deutsch",fr:"Français",es:"Español",hi:"हिन्दी"};
-const T={};for(const l in A)T[l]=Object.fromEntries(K.map((k,i)=>[k,A[l][i]]));
 const $=i=>document.getElementById(i);
-function ls(k,v){try{if(v===undefined)return localStorage.getItem("byu_"+k);localStorage.setItem("byu_"+k,v)}catch(e){return null}}
-const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const S=(k,v)=>{try{return v===undefined?localStorage.getItem("byu_"+k):localStorage.setItem("byu_"+k,v)}catch(e){return null}};
+const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c]);
 const fmt=n=>String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g," ");
 const EX=["food","transport","utilities","clothes","health","other"],IN=["salary","extra","otherInc"];
-let lang=ls("lang"),items=[],type="expense",cat="",editId=null;
-if(!T[lang])lang="uz";
-try{items=JSON.parse(ls("items")||"[]")}catch(e){items=[]}
-const t=k=>T[lang][k]||"";
-const save=()=>ls("items",JSON.stringify(items));
-$("lg").innerHTML=Object.keys(N).map(l=>`<option value="${l}">${N[l]}</option>`).join("");
+let lang=S("lang"),items=[],type="expense",cat="",eid=null;
+if(!A[lang])lang="uz";
+try{items=JSON.parse(S("items")||"[]")}catch(e){items=[]}
+const t=k=>{const i=K.indexOf(k);return i<0?"":A[lang][i]};
+const save=()=>S("items",JSON.stringify(items));
+$("lg").innerHTML=Object.keys(N).map(l=>"<option value='"+l+"'>"+N[l]+"</option>").join("");
 $("lg").onchange=e=>setLang(e.target.value);
 function setLang(l){
- lang=l;ls("lang",l);$("lg").value=l;
- document.documentElement.lang=l;
- document.documentElement.dir=(l=="ar"||l=="fa")?"rtl":"ltr";
- $("clr").textContent=t("clear");$("lb").textContent=t("balance");
- $(
+lang=l;S("lang",l);$("lg").value=l;
+document.documentElement.lang=l;
+document.documentElement.dir=(l=="ar"||l=="fa")?"rtl":"ltr";
+$("clr").textContent=t("clear");$("lb").textContent=t("balance");
+$("li").textContent=t("income");$("le").textContent=t("expense");
+$("bx").textContent=t("expense")+" (-)";$("bi").textContent=t("income")+" (+)";
+$("ti").placeholder=t("titlePh");$("am").placeholder=t("amountPh");
+$("cn").textContent=t("cancel");$("sv").textContent=t("save");
+render();drawCats();
+}
+function render(){
+let i=0,e=0;
+items.forEach(x=>{if(x.type=="income")i+=x.amount;else e+=x.amount});
+$("bal").textContent=fmt(i-e)+" "+t("currency");
+$("vi").textContent=fmt(i);$("ve").textContent=fmt(e);
+$("list").innerHTML=items.length?items.slice().reverse().map(x=>"<div class='it' data-id='"+x.id+"'><div><b>"+esc(x.title)+"</b><small>"+t(x.cat)+"</small></div><span class='"+x.type+"'>"+(x.type=="income"?"+":"-")+fmt(x.amount)+"</span><button data-d='"+x.id+"'>✕</button></div>").join(""):"<p class='em'>"+t("empty")+"</p>";
+}
+function drawCats(){
+$("bx").className=type=="expense"?"on":"";
+$("bi").className=type=="income"?"on":"";
+const L=type=="expense"?EX:IN;
+if(L.indexOf(cat)<0)cat=L[0];
+$("cats").innerHTML=L.map(c=>"<button data-c='"+c+"'"+(c==cat?" class='on'":"")+">"+t(c)+"</button>").join("");
+}
+function openM(id){
+eid=id;const x=items.find(o=>o.id==id);
+type=x?x.type:"expense";cat=x?x.cat:"";
+$("ti").value=x?x.title:"";$("am").value=x?x.amount:"";
+$("mt").textContent=t(x?"editEntry":"newEntry");
+drawCats();$("md").className="show";
+}
+const closeM=()=>{$("md").className=""};
+$("fab").onclick=()=>openM(null);
+$("cn").onclick=closeM;
+$("bx").onclick=()=>{type="expense";drawCats()};
+$("bi").onclick=()=>{type="income";drawCats()};
+$("cats").onclick=e=>{const c=e.target.dataset.c;if(c){cat=c;drawCats()}};
+$("sv").onclick=()=>{
+const title=$("ti").value.trim(),amount=parseFloat($("am").value);
+if(!title||!(amount>0))return;
+if(eid)Object.assign(items.find(o=>o.id==eid),{type:type,cat:cat,title:title,amount:amount});
+else items.push({id:Date.now(),type:type,cat:cat,title:title,amount:amount});
+save();render();closeM();
+};
+$("list").onclick=e=>{
+const d=e.target.dataset.d;
+if(d){items=items.filter(o=>o.id!=d);save();render();return}
+const r=e.target.closest(".it");if(r)openM(r.dataset.id);
+};
+$("clr").onclick=()=>{if(confirm(t("confirmClear"))){items=[];save();render()}};
+setLang(lang);
+</script>
+</body>
+</html
