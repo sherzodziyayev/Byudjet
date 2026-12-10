@@ -9,31 +9,37 @@
 <link rel="icon" href="1000023046.png">
 <style>
 *{box-sizing:border-box;margin:0}
-body{background:#0b1120;color:#e8edf7;font:16px system-ui,sans-serif;padding:0 16px 96px}
+:root{--bg:#0b1120;--c:#16203a;--tx:#e8edf7;--mu:#8d9bbd;--bd:#26335a;--sh:#0f1830}
+body.l{--bg:#f3f5fa;--c:#fff;--tx:#14192b;--mu:#66708a;--bd:#d5d9e5;--sh:#fff}
+body.p{--c:rgba(11,17,32,.78);--tx:#fff;--mu:#c8d0e4;--bd:#ffffff44;--sh:rgba(11,17,32,.95);background-size:cover;background-position:center;background-attachment:fixed}
+body{background-color:var(--bg);color:var(--tx);font:16px system-ui,sans-serif;padding:0 16px 96px}
 header{display:flex;justify-content:space-between;align-items:center;padding:14px 0;font-size:20px}
 header div{display:flex;gap:8px}
-select,input,button{font:inherit;color:inherit;background:#16203a;border:1px solid #26335a;border-radius:10px;padding:8px}
+select,input,button{font:inherit;color:inherit;background:var(--c);border:1px solid var(--bd);border-radius:10px;padding:8px}
 button{cursor:pointer;border:0}
-.c{background:#16203a;border-radius:16px;padding:14px;margin-bottom:12px}
-small{display:block;color:#8d9bbd}
+.c{background:var(--c);border-radius:16px;padding:14px;margin-bottom:12px}
+small{display:block;color:var(--mu)}
 h1{font-size:28px}
 .r{display:flex;gap:10px}
 .r>*{flex:1}
-.i b,.income{color:#3ddc97}
-.e b,.expense{color:#ff6b6b}
-.it{display:flex;align-items:center;gap:10px;background:#16203a;border-radius:14px;padding:12px;margin-bottom:8px}
+.i b,.income{color:#1fb877}
+.e b,.expense{color:#e5484d}
+.it{display:flex;align-items:center;gap:10px;background:var(--c);border-radius:14px;padding:12px;margin-bottom:8px}
 .it>div{flex:1}
-.em{text-align:center;color:#8d9bbd;padding:40px 0}
-#fab{position:fixed;bottom:22px;left:50%;margin-left:-30px;width:60px;height:60px;border-radius:50%;background:#3d7bff;font-size:32px}
+.em{text-align:center;color:var(--mu);padding:40px 0}
+#fab{position:fixed;bottom:22px;left:50%;margin-left:-30px;width:60px;height:60px;border-radius:50%;background:#3d7bff;color:#fff;font-size:32px}
 #md{display:none;position:fixed;inset:0;background:#0009;align-items:flex-end}
 #md.show{display:flex}
-.sh{background:#0f1830;width:100%;border-radius:20px 20px 0 0;padding:16px;display:grid;gap:10px}
-button.on,.p{background:#3d7bff}
+.sh{background:var(--sh);width:100%;border-radius:20px 20px 0 0;padding:16px;display:grid;gap:10px}
+button.on,.p{background:#3d7bff;color:#fff}
+#tb{margin-bottom:12px}
 .k{display:flex;flex-wrap:wrap;gap:6px}
 </style>
 </head>
 <body>
 <header><b>Byudjet</b><div><select id="lg"></select><button id="clr"></button></div></header>
+<div class="r" id="tb"><button id="td">🌙</button><button id="tl">☀️</button><button id="tp">🖼️</button></div>
+<input id="fi" type="file" accept="image/*" hidden>
 <div class="c"><small id="lb"></small><h1 id="bal"></h1></div>
 <div class="r"><div class="c i"><small id="li"></small><b id="vi"></b></div><div class="c e"><small id="le"></small><b id="ve"></b></div></div>
 <div id="list"></div>
@@ -130,6 +136,28 @@ if(d){items=items.filter(o=>o.id!=d);save();render();return}
 const r=e.target.closest(".it");if(r)openM(r.dataset.id);
 };
 $("clr").onclick=()=>{if(confirm(t("confirmClear"))){items=[];save();render()}};
+function theme(m,d){
+document.body.className=m=="l"?"l":m=="p"?"p":"";
+document.body.style.backgroundImage=(m=="p"&&d)?"url("+d+")":"";
+S("theme",m);
+}
+$("td").onclick=()=>theme("d");
+$("tl").onclick=()=>theme("l");
+$("tp").onclick=()=>$("fi").click();
+$("fi").onchange=e=>{
+const f=e.target.files[0];if(!f)return;
+const im=new Image(),u=URL.createObjectURL(f);
+im.onload=()=>{
+const k=Math.min(1,1080/Math.max(im.width,im.height)),c=document.createElement("canvas");
+c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);
+c.getContext("2d").drawImage(im,0,0,c.width,c.height);
+const d=c.toDataURL("image/jpeg",.7);
+S("bg",d);theme("p",d);URL.revokeObjectURL(u);
+};
+im.src=u;e.target.value="";
+};
+const m0=S("theme"),b0=S("bg");
+theme(m0=="l"?"l":(m0=="p"&&b0)?"p":"d",b0);
 setLang(lang);
 </script>
 </body>
